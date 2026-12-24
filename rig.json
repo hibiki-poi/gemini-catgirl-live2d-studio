@@ -1,0 +1,2794 @@
+{
+  "schema": "gemini-live2d-rig/v2",
+  "character": {
+    "name": "Gemini 社区猫娘 (Official Community Design)",
+    "credit": "Original design @ZipZipPipe; 3-view sheet lmy414/ai-chan-sheets; Live2D architecture reference @御坂16561号 (langcore-live2d-studio) & @苌萌萌 (Live2D-AutoRig)",
+    "canvasWidth": 864,
+    "canvasHeight": 1152,
+    "centerX": 432,
+    "neckPivot": [
+      432,
+      348
+    ],
+    "bodyPivot": [
+      432,
+      760
+    ]
+  },
+  "parameters": [
+    {
+      "id": "ParamAngleX",
+      "name": "头部左右转 (Yaw)",
+      "min": -26,
+      "max": 26,
+      "default": 0
+    },
+    {
+      "id": "ParamAngleY",
+      "name": "头部上下俯仰 (Pitch)",
+      "min": -22,
+      "max": 22,
+      "default": 0
+    },
+    {
+      "id": "ParamAngleZ",
+      "name": "头部歪头 (Roll)",
+      "min": -22,
+      "max": 22,
+      "default": 0
+    },
+    {
+      "id": "ParamBodyAngleX",
+      "name": "身体左右转倾 (Body X)",
+      "min": -14,
+      "max": 14,
+      "default": 0
+    },
+    {
+      "id": "ParamBodyAngleY",
+      "name": "身体上下弹跳 (Body Y)",
+      "min": -10,
+      "max": 10,
+      "default": 0
+    },
+    {
+      "id": "ParamBodyAngleZ",
+      "name": "身体摇摆 (Body Z)",
+      "min": -10,
+      "max": 10,
+      "default": 0
+    },
+    {
+      "id": "ParamEyeLOpen",
+      "name": "左眼开合 (Eye L)",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "ParamEyeROpen",
+      "name": "右眼开合 (Eye R)",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "ParamEyeBallX",
+      "name": "视线左右 (Gaze X)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamEyeBallY",
+      "name": "视线上下 (Gaze Y)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamBrowLY",
+      "name": "左眉上下 (Brow L)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamBrowRY",
+      "name": "右眉上下 (Brow R)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamMouthOpenY",
+      "name": "张嘴幅度 (Mouth)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamCatEarTwitch",
+      "name": "猫耳抖动 (Ears)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamArmWave",
+      "name": "右袖摆动/挥手 (Arm R)",
+      "min": -0.5,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamArmWaveL",
+      "name": "左袖摆动/抬手 (Arm L)",
+      "min": -0.5,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamWristR",
+      "name": "右手腕摆动 (Wrist R)",
+      "min": -35,
+      "max": 35,
+      "default": 0
+    },
+    {
+      "id": "ParamWristL",
+      "name": "左手腕摆动 (Wrist L)",
+      "min": -35,
+      "max": 35,
+      "default": 0
+    },
+    {
+      "id": "ParamHipShift",
+      "name": "胯部重心转移 (Hip X)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamLegStepR",
+      "name": "右腿踏步/内八 (Leg R)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamLegStepL",
+      "name": "左腿踏步/内八 (Leg L)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamTailWag",
+      "name": "摇尾巴 (Tail)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamBreath",
+      "name": "呼吸循环 (Breath)",
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    }
+  ],
+  "expressions": [
+    {
+      "id": "neutral",
+      "name": "元气默认",
+      "icon": "✨",
+      "eyeMode": "open",
+      "mouthMode": "neutral",
+      "blush": 0.35,
+      "fx": "none"
+    },
+    {
+      "id": "happy",
+      "name": "开心眯眼笑",
+      "icon": "😊",
+      "eyeMode": "happy",
+      "mouthMode": "happy",
+      "blush": 0.75,
+      "fx": "sparkle"
+    },
+    {
+      "id": "wink",
+      "name": "俏皮猫嘴",
+      "icon": "😉",
+      "eyeMode": "wink",
+      "mouthMode": "cat",
+      "blush": 0.6,
+      "fx": "sparkle"
+    },
+    {
+      "id": "surprised",
+      "name": "星芒惊喜",
+      "icon": "🤩",
+      "eyeMode": "star",
+      "mouthMode": "O",
+      "blush": 0.75,
+      "fx": "star"
+    },
+    {
+      "id": "love",
+      "name": "心动爱心眼",
+      "icon": "💖",
+      "eyeMode": "love",
+      "mouthMode": "love",
+      "blush": 0.95,
+      "fx": "heart"
+    },
+    {
+      "id": "blep",
+      "name": "调皮吐舌",
+      "icon": "😛",
+      "eyeMode": "blep",
+      "mouthMode": "blep",
+      "blush": 0.65,
+      "fx": "sparkle"
+    },
+    {
+      "id": "shy",
+      "name": "害羞傲娇",
+      "icon": "😳",
+      "eyeMode": "shy",
+      "mouthMode": "pout",
+      "blush": 1.0,
+      "fx": "none"
+    },
+    {
+      "id": "sleepy",
+      "name": "软萌困倦",
+      "icon": "😪",
+      "eyeMode": "sleepy",
+      "mouthMode": "sleepy",
+      "blush": 0.55,
+      "fx": "zzz"
+    },
+    {
+      "id": "smug",
+      "name": "得意坏笑",
+      "icon": "😏",
+      "eyeMode": "smug",
+      "mouthMode": "smug",
+      "blush": 0.45,
+      "fx": "sparkle"
+    },
+    {
+      "id": "cry",
+      "name": "委屈泪眼",
+      "icon": "🥺",
+      "eyeMode": "cry",
+      "mouthMode": "cry",
+      "blush": 0.85,
+      "fx": "tear"
+    },
+    {
+      "id": "angry",
+      "name": "鼓腮气呼呼",
+      "icon": "😠",
+      "eyeMode": "angry",
+      "mouthMode": "angry",
+      "blush": 0.9,
+      "fx": "anger"
+    },
+    {
+      "id": "dizzy",
+      "name": "晕头转向",
+      "icon": "😵‍💫",
+      "eyeMode": "dizzy",
+      "mouthMode": "dizzy",
+      "blush": 0.7,
+      "fx": "dizzy"
+    }
+  ],
+  "motions": [
+    {
+      "id": "idle",
+      "name": "星云待机呼吸",
+      "icon": "🌌",
+      "duration": 4.8,
+      "loop": true,
+      "expr": null,
+      "poseR": "default",
+      "poseL": "default",
+      "speech": null,
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -2.2,
+            "ParamAngleY": -1.0,
+            "ParamAngleZ": 1.8,
+            "ParamBodyAngleX": -2.8,
+            "ParamBodyAngleY": -1.2,
+            "ParamBodyAngleZ": -2.2,
+            "ParamHipShift": -0.22,
+            "ParamLegStepR": -0.1,
+            "ParamLegStepL": 0.04,
+            "ParamArmWave": 0.1,
+            "ParamArmWaveL": -0.05,
+            "ParamWristR": 8,
+            "ParamWristL": -6,
+            "ParamTailWag": -0.55
+          }
+        },
+        {
+          "t": 1.2,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0.6,
+            "ParamAngleY": 1.8,
+            "ParamAngleZ": -0.8,
+            "ParamBodyAngleX": 0.8,
+            "ParamBodyAngleY": 1.8,
+            "ParamBodyAngleZ": 0.6,
+            "ParamHipShift": 0.05,
+            "ParamLegStepR": 0.02,
+            "ParamLegStepL": -0.06,
+            "ParamArmWave": 0.04,
+            "ParamArmWaveL": 0.1,
+            "ParamWristR": -5,
+            "ParamWristL": 8,
+            "ParamTailWag": 0.25
+          }
+        },
+        {
+          "t": 2.4,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 2.6,
+            "ParamAngleY": -0.8,
+            "ParamAngleZ": -2.0,
+            "ParamBodyAngleX": 3.0,
+            "ParamBodyAngleY": -1.2,
+            "ParamBodyAngleZ": 2.4,
+            "ParamHipShift": 0.24,
+            "ParamLegStepR": 0.05,
+            "ParamLegStepL": -0.12,
+            "ParamArmWave": -0.05,
+            "ParamArmWaveL": 0.12,
+            "ParamWristR": -8,
+            "ParamWristL": 9,
+            "ParamTailWag": 0.6
+          }
+        },
+        {
+          "t": 3.6,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -0.5,
+            "ParamAngleY": 1.6,
+            "ParamAngleZ": 0.8,
+            "ParamBodyAngleX": -0.8,
+            "ParamBodyAngleY": 1.6,
+            "ParamBodyAngleZ": -0.7,
+            "ParamHipShift": -0.06,
+            "ParamLegStepR": -0.05,
+            "ParamLegStepL": 0.02,
+            "ParamArmWave": 0.09,
+            "ParamArmWaveL": 0.03,
+            "ParamWristR": 6,
+            "ParamWristL": -5,
+            "ParamTailWag": -0.2
+          }
+        },
+        {
+          "t": 4.8,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -2.2,
+            "ParamAngleY": -1.0,
+            "ParamAngleZ": 1.8,
+            "ParamBodyAngleX": -2.8,
+            "ParamBodyAngleY": -1.2,
+            "ParamBodyAngleZ": -2.2,
+            "ParamHipShift": -0.22,
+            "ParamLegStepR": -0.1,
+            "ParamLegStepL": 0.04,
+            "ParamArmWave": 0.1,
+            "ParamArmWaveL": -0.05,
+            "ParamWristR": 8,
+            "ParamWristL": -6,
+            "ParamTailWag": -0.55
+          }
+        }
+      ]
+    },
+    {
+      "id": "catwalk_step",
+      "name": "轻快踏步卖萌 (下肢联动)",
+      "icon": "🐾",
+      "duration": 3.2,
+      "loop": true,
+      "expr": "wink",
+      "poseR": "default",
+      "poseL": "peace",
+      "speech": "哒哒哒～ 踩着星光节拍轻快踏步出发！🐾",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -6,
+            "ParamAngleY": 3,
+            "ParamAngleZ": 7,
+            "ParamBodyAngleX": -6.5,
+            "ParamBodyAngleY": 3.5,
+            "ParamBodyAngleZ": -5.5,
+            "ParamHipShift": -0.68,
+            "ParamLegStepR": 0.78,
+            "ParamLegStepL": -0.18,
+            "ParamArmWave": 0.45,
+            "ParamArmWaveL": 0.28,
+            "ParamWristR": 18,
+            "ParamWristL": -16,
+            "ParamCatEarTwitch": 0.65,
+            "ParamTailWag": 0.85
+          }
+        },
+        {
+          "t": 0.8,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": -3.5,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": -3.8,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0.0,
+            "ParamLegStepR": -0.1,
+            "ParamLegStepL": -0.1,
+            "ParamArmWave": 0.12,
+            "ParamArmWaveL": 0.12,
+            "ParamWristR": -6,
+            "ParamWristL": 6,
+            "ParamCatEarTwitch": -0.25,
+            "ParamTailWag": 0.0
+          }
+        },
+        {
+          "t": 1.6,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 7,
+            "ParamAngleY": 3.5,
+            "ParamAngleZ": -8,
+            "ParamBodyAngleX": 6.8,
+            "ParamBodyAngleY": 3.8,
+            "ParamBodyAngleZ": 5.8,
+            "ParamHipShift": 0.7,
+            "ParamLegStepR": -0.18,
+            "ParamLegStepL": 0.8,
+            "ParamArmWave": -0.12,
+            "ParamArmWaveL": 0.48,
+            "ParamWristR": -14,
+            "ParamWristL": 22,
+            "ParamCatEarTwitch": 0.75,
+            "ParamTailWag": -0.9
+          }
+        },
+        {
+          "t": 2.4,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": -3.5,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": -3.8,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0.0,
+            "ParamLegStepR": -0.1,
+            "ParamLegStepL": -0.1,
+            "ParamArmWave": 0.15,
+            "ParamArmWaveL": 0.15,
+            "ParamWristR": 6,
+            "ParamWristL": -6,
+            "ParamCatEarTwitch": -0.25,
+            "ParamTailWag": 0.1
+          }
+        },
+        {
+          "t": 3.2,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -6,
+            "ParamAngleY": 3,
+            "ParamAngleZ": 7,
+            "ParamBodyAngleX": -6.5,
+            "ParamBodyAngleY": 3.5,
+            "ParamBodyAngleZ": -5.5,
+            "ParamHipShift": -0.68,
+            "ParamLegStepR": 0.78,
+            "ParamLegStepL": -0.18,
+            "ParamArmWave": 0.45,
+            "ParamArmWaveL": 0.28,
+            "ParamWristR": 18,
+            "ParamWristL": -16,
+            "ParamCatEarTwitch": 0.65,
+            "ParamTailWag": 0.85
+          }
+        }
+      ]
+    },
+    {
+      "id": "star_dance",
+      "name": "星光摇摆舞步 (全身循环)",
+      "icon": "💃",
+      "duration": 3.2,
+      "loop": true,
+      "expr": "happy",
+      "poseR": "wave",
+      "poseL": "peace",
+      "speech": "跟着星云的节拍一起全身摇摆吧～ ♪",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -8,
+            "ParamAngleY": 3.5,
+            "ParamAngleZ": 9,
+            "ParamBodyAngleX": -8.0,
+            "ParamBodyAngleY": 4.2,
+            "ParamBodyAngleZ": -6.8,
+            "ParamHipShift": -0.75,
+            "ParamLegStepR": 0.65,
+            "ParamLegStepL": -0.25,
+            "ParamArmWave": 0.45,
+            "ParamArmWaveL": 0.15,
+            "ParamWristR": -24,
+            "ParamWristL": 18,
+            "ParamCatEarTwitch": 0.75,
+            "ParamTailWag": 0.95
+          }
+        },
+        {
+          "t": 0.4,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -3,
+            "ParamAngleY": -4.0,
+            "ParamAngleZ": 3,
+            "ParamBodyAngleX": -2.8,
+            "ParamBodyAngleY": -4.5,
+            "ParamBodyAngleZ": -2.0,
+            "ParamHipShift": -0.25,
+            "ParamLegStepR": -0.12,
+            "ParamLegStepL": -0.12,
+            "ParamArmWave": 0.2,
+            "ParamArmWaveL": 0.2,
+            "ParamWristR": 18,
+            "ParamWristL": -12,
+            "ParamCatEarTwitch": -0.3,
+            "ParamTailWag": 0.15
+          }
+        },
+        {
+          "t": 0.8,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 8,
+            "ParamAngleY": 4.0,
+            "ParamAngleZ": -9,
+            "ParamBodyAngleX": 8.0,
+            "ParamBodyAngleY": 4.5,
+            "ParamBodyAngleZ": 6.8,
+            "ParamHipShift": 0.75,
+            "ParamLegStepR": -0.25,
+            "ParamLegStepL": 0.68,
+            "ParamArmWave": 0.15,
+            "ParamArmWaveL": 0.48,
+            "ParamWristR": -16,
+            "ParamWristL": 24,
+            "ParamCatEarTwitch": 0.75,
+            "ParamTailWag": -0.95
+          }
+        },
+        {
+          "t": 1.2,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 3,
+            "ParamAngleY": -4.0,
+            "ParamAngleZ": -3,
+            "ParamBodyAngleX": 2.8,
+            "ParamBodyAngleY": -4.5,
+            "ParamBodyAngleZ": 2.0,
+            "ParamHipShift": 0.25,
+            "ParamLegStepR": -0.12,
+            "ParamLegStepL": -0.12,
+            "ParamArmWave": 0.2,
+            "ParamArmWaveL": 0.2,
+            "ParamWristR": 20,
+            "ParamWristL": -14,
+            "ParamCatEarTwitch": -0.3,
+            "ParamTailWag": -0.15
+          }
+        },
+        {
+          "t": 1.6,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -9,
+            "ParamAngleY": 4.5,
+            "ParamAngleZ": 10,
+            "ParamBodyAngleX": -8.5,
+            "ParamBodyAngleY": 5.0,
+            "ParamBodyAngleZ": -7.2,
+            "ParamHipShift": -0.8,
+            "ParamLegStepR": 0.72,
+            "ParamLegStepL": -0.28,
+            "ParamArmWave": 0.55,
+            "ParamArmWaveL": 0.28,
+            "ParamWristR": -26,
+            "ParamWristL": 18,
+            "ParamCatEarTwitch": 0.85,
+            "ParamTailWag": 1.0
+          }
+        },
+        {
+          "t": 2.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": -4.5,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": -4.8,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": -0.2,
+            "ParamLegStepL": -0.2,
+            "ParamArmWave": 0.22,
+            "ParamArmWaveL": 0.22,
+            "ParamWristR": 16,
+            "ParamWristL": -16,
+            "ParamCatEarTwitch": -0.35,
+            "ParamTailWag": 0.0
+          }
+        },
+        {
+          "t": 2.4,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 9,
+            "ParamAngleY": 4.5,
+            "ParamAngleZ": -10,
+            "ParamBodyAngleX": 8.5,
+            "ParamBodyAngleY": 5.0,
+            "ParamBodyAngleZ": 7.2,
+            "ParamHipShift": 0.8,
+            "ParamLegStepR": -0.28,
+            "ParamLegStepL": 0.72,
+            "ParamArmWave": 0.28,
+            "ParamArmWaveL": 0.55,
+            "ParamWristR": -18,
+            "ParamWristL": 26,
+            "ParamCatEarTwitch": 0.85,
+            "ParamTailWag": -1.0
+          }
+        },
+        {
+          "t": 2.8,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -3,
+            "ParamAngleY": -3.8,
+            "ParamAngleZ": 3,
+            "ParamBodyAngleX": -2.5,
+            "ParamBodyAngleY": -4.0,
+            "ParamBodyAngleZ": -2.2,
+            "ParamHipShift": -0.22,
+            "ParamLegStepR": -0.1,
+            "ParamLegStepL": -0.1,
+            "ParamArmWave": 0.28,
+            "ParamArmWaveL": 0.14,
+            "ParamWristR": 14,
+            "ParamWristL": -10,
+            "ParamCatEarTwitch": -0.2,
+            "ParamTailWag": 0.25
+          }
+        },
+        {
+          "t": 3.2,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -8,
+            "ParamAngleY": 3.5,
+            "ParamAngleZ": 9,
+            "ParamBodyAngleX": -8.0,
+            "ParamBodyAngleY": 4.2,
+            "ParamBodyAngleZ": -6.8,
+            "ParamHipShift": -0.75,
+            "ParamLegStepR": 0.65,
+            "ParamLegStepL": -0.25,
+            "ParamArmWave": 0.45,
+            "ParamArmWaveL": 0.15,
+            "ParamWristR": -24,
+            "ParamWristL": 18,
+            "ParamCatEarTwitch": 0.75,
+            "ParamTailWag": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet",
+      "name": "挥手打招呼「你回来了！」",
+      "icon": "👋",
+      "duration": 3.2,
+      "loop": false,
+      "expr": "happy",
+      "poseR": "wave",
+      "poseL": "default",
+      "speech": "你回来了！我是 Gemini 猫娘，今天也一起加油哦～ ✦",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0,
+            "ParamWristR": 0,
+            "ParamAngleX": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": -2.0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamMouthOpenY": 0
+          }
+        },
+        {
+          "t": 0.5,
+          "ease": "easeOut",
+          "params": {
+            "ParamArmWave": 0.5,
+            "ParamArmWaveL": 0.18,
+            "ParamWristR": -28,
+            "ParamWristL": 10,
+            "ParamAngleX": -8,
+            "ParamAngleY": 5,
+            "ParamAngleZ": 9,
+            "ParamBodyAngleX": -5.5,
+            "ParamBodyAngleY": 4.0,
+            "ParamBodyAngleZ": 5.0,
+            "ParamHipShift": 0.45,
+            "ParamLegStepR": -0.42,
+            "ParamLegStepL": 0.08,
+            "ParamCatEarTwitch": 0.8,
+            "ParamTailWag": 0.95,
+            "ParamMouthOpenY": 0.62
+          }
+        },
+        {
+          "t": 1.15,
+          "ease": "easeInOut",
+          "params": {
+            "ParamArmWave": 0.35,
+            "ParamArmWaveL": 0.12,
+            "ParamWristR": 30,
+            "ParamWristL": -6,
+            "ParamAngleX": -5,
+            "ParamAngleY": 3,
+            "ParamAngleZ": -5,
+            "ParamBodyAngleX": -3.0,
+            "ParamBodyAngleY": -1.0,
+            "ParamBodyAngleZ": -2.5,
+            "ParamHipShift": 0.28,
+            "ParamLegStepR": -0.32,
+            "ParamLegStepL": 0.04,
+            "ParamCatEarTwitch": -0.35,
+            "ParamTailWag": -0.8,
+            "ParamMouthOpenY": 0.25
+          }
+        },
+        {
+          "t": 1.85,
+          "ease": "easeInOut",
+          "params": {
+            "ParamArmWave": 0.55,
+            "ParamArmWaveL": 0.22,
+            "ParamWristR": -28,
+            "ParamWristL": 12,
+            "ParamAngleX": -7,
+            "ParamAngleY": 5,
+            "ParamAngleZ": 8,
+            "ParamBodyAngleX": -5.0,
+            "ParamBodyAngleY": 3.5,
+            "ParamBodyAngleZ": 4.8,
+            "ParamHipShift": 0.42,
+            "ParamLegStepR": -0.45,
+            "ParamLegStepL": 0.08,
+            "ParamCatEarTwitch": 0.75,
+            "ParamTailWag": 0.95,
+            "ParamMouthOpenY": 0.7
+          }
+        },
+        {
+          "t": 2.55,
+          "ease": "easeInOut",
+          "params": {
+            "ParamArmWave": 0.2,
+            "ParamArmWaveL": 0.08,
+            "ParamWristR": 12,
+            "ParamAngleX": -2,
+            "ParamAngleZ": 2,
+            "ParamBodyAngleX": -1.5,
+            "ParamBodyAngleY": 0.5,
+            "ParamBodyAngleZ": 1.5,
+            "ParamHipShift": 0.15,
+            "ParamLegStepR": -0.15,
+            "ParamMouthOpenY": 0.15
+          }
+        },
+        {
+          "t": 3.2,
+          "ease": "easeInOut",
+          "params": {
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0,
+            "ParamWristR": 0,
+            "ParamWristL": 0,
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamTailWag": 0,
+            "ParamMouthOpenY": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "love_charm",
+      "name": "心动爱心歪头杀",
+      "icon": "💖",
+      "duration": 3.4,
+      "loop": false,
+      "expr": "love",
+      "poseR": "heart",
+      "poseL": "heart",
+      "speech": "诶嘿嘿，最喜欢和你一起聊天啦～ ♡",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0
+          }
+        },
+        {
+          "t": 0.75,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 9,
+            "ParamAngleY": -5,
+            "ParamAngleZ": 13,
+            "ParamBodyAngleX": 6.5,
+            "ParamBodyAngleY": 2.4,
+            "ParamBodyAngleZ": 6.2,
+            "ParamHipShift": -0.45,
+            "ParamLegStepR": -0.48,
+            "ParamLegStepL": -0.45,
+            "ParamCatEarTwitch": 0.7,
+            "ParamTailWag": 0.9
+          }
+        },
+        {
+          "t": 1.75,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -9,
+            "ParamAngleY": -4,
+            "ParamAngleZ": -13,
+            "ParamBodyAngleX": -6.5,
+            "ParamBodyAngleY": -1.8,
+            "ParamBodyAngleZ": -6.2,
+            "ParamHipShift": 0.45,
+            "ParamLegStepR": -0.45,
+            "ParamLegStepL": -0.48,
+            "ParamCatEarTwitch": -0.45,
+            "ParamTailWag": -0.9
+          }
+        },
+        {
+          "t": 2.65,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 4,
+            "ParamAngleY": 2,
+            "ParamAngleZ": 6,
+            "ParamBodyAngleX": 3.0,
+            "ParamBodyAngleY": 1.2,
+            "ParamBodyAngleZ": 2.8,
+            "ParamHipShift": -0.2,
+            "ParamLegStepR": -0.22,
+            "ParamLegStepL": -0.22,
+            "ParamCatEarTwitch": 0.35,
+            "ParamTailWag": 0.55
+          }
+        },
+        {
+          "t": 3.4,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamTailWag": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "cheeky_blep",
+      "name": "调皮吐舌比耶卖萌",
+      "icon": "😛",
+      "duration": 2.8,
+      "loop": false,
+      "expr": "blep",
+      "poseR": "default",
+      "poseL": "peace",
+      "speech": "略略略～ 猜猜我藏了什么小彩蛋？🐾",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamAngleX": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": -2.0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamCatEarTwitch": 0
+          }
+        },
+        {
+          "t": 0.48,
+          "ease": "easeOut",
+          "params": {
+            "ParamAngleX": -11,
+            "ParamAngleY": 5,
+            "ParamAngleZ": -14,
+            "ParamBodyAngleX": -7.5,
+            "ParamBodyAngleY": 4.2,
+            "ParamBodyAngleZ": -6.2,
+            "ParamHipShift": 0.58,
+            "ParamLegStepR": 0.62,
+            "ParamLegStepL": -0.35,
+            "ParamCatEarTwitch": 0.9,
+            "ParamTailWag": 1.0,
+            "ParamArmWave": 0.32,
+            "ParamArmWaveL": 0.42,
+            "ParamWristR": -16,
+            "ParamWristL": 24
+          }
+        },
+        {
+          "t": 1.25,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -8,
+            "ParamAngleY": 2,
+            "ParamAngleZ": -10,
+            "ParamBodyAngleX": -5.0,
+            "ParamBodyAngleY": -2.0,
+            "ParamBodyAngleZ": -4.0,
+            "ParamHipShift": 0.38,
+            "ParamLegStepR": 0.35,
+            "ParamLegStepL": -0.25,
+            "ParamCatEarTwitch": -0.75,
+            "ParamTailWag": -0.85,
+            "ParamArmWave": 0.18,
+            "ParamArmWaveL": 0.28,
+            "ParamWristR": 12,
+            "ParamWristL": -20
+          }
+        },
+        {
+          "t": 2.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -12,
+            "ParamAngleY": 5,
+            "ParamAngleZ": -14,
+            "ParamBodyAngleX": -7.8,
+            "ParamBodyAngleY": 3.8,
+            "ParamBodyAngleZ": -6.5,
+            "ParamHipShift": 0.6,
+            "ParamLegStepR": 0.65,
+            "ParamLegStepL": -0.35,
+            "ParamCatEarTwitch": 0.85,
+            "ParamTailWag": 0.95,
+            "ParamArmWave": 0.35,
+            "ParamArmWaveL": 0.46,
+            "ParamWristR": -18,
+            "ParamWristL": 26
+          }
+        },
+        {
+          "t": 2.8,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamTailWag": 0,
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0,
+            "ParamWristR": 0,
+            "ParamWristL": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "star_eureka",
+      "name": "星芒灵感大爆发",
+      "icon": "✦",
+      "duration": 2.8,
+      "loop": false,
+      "expr": "surprised",
+      "poseR": "wave",
+      "poseL": "peace",
+      "speech": "叮咚！星芒灵感满格，绝妙方案瞬间到位！✦",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleY": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0
+          }
+        },
+        {
+          "t": 0.38,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleY": -10,
+            "ParamBodyAngleX": -2.5,
+            "ParamBodyAngleY": -7.5,
+            "ParamBodyAngleZ": -3.5,
+            "ParamHipShift": -0.2,
+            "ParamLegStepR": -0.45,
+            "ParamLegStepL": -0.45,
+            "ParamArmWave": -0.25,
+            "ParamArmWaveL": -0.25,
+            "ParamCatEarTwitch": -0.7,
+            "ParamTailWag": -0.55
+          }
+        },
+        {
+          "t": 0.82,
+          "ease": "easeOut",
+          "params": {
+            "ParamAngleY": 13,
+            "ParamAngleZ": 6,
+            "ParamBodyAngleX": 4.2,
+            "ParamBodyAngleY": 9.0,
+            "ParamBodyAngleZ": 5.8,
+            "ParamHipShift": 0.35,
+            "ParamLegStepR": 0.55,
+            "ParamLegStepL": 0.48,
+            "ParamArmWave": 0.72,
+            "ParamArmWaveL": 0.68,
+            "ParamWristR": -24,
+            "ParamWristL": 24,
+            "ParamCatEarTwitch": 1.0,
+            "ParamTailWag": 1.0,
+            "ParamBrowLY": 0.85,
+            "ParamBrowRY": 0.85
+          }
+        },
+        {
+          "t": 1.65,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleY": 8,
+            "ParamAngleZ": -5,
+            "ParamBodyAngleX": -4.0,
+            "ParamBodyAngleY": 2.8,
+            "ParamBodyAngleZ": -4.5,
+            "ParamHipShift": -0.3,
+            "ParamLegStepR": -0.15,
+            "ParamLegStepL": 0.35,
+            "ParamArmWave": 0.52,
+            "ParamArmWaveL": 0.48,
+            "ParamWristR": 20,
+            "ParamWristL": -18,
+            "ParamTailWag": -0.85
+          }
+        },
+        {
+          "t": 2.8,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0,
+            "ParamWristR": 0,
+            "ParamWristL": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamTailWag": 0,
+            "ParamBrowLY": 0,
+            "ParamBrowRY": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsundere_hmph",
+      "name": "傲娇哼唧跺脚别过头",
+      "icon": "😠",
+      "duration": 3.0,
+      "loop": false,
+      "expr": "angry",
+      "poseR": "default",
+      "poseL": "default",
+      "speech": "哼！才不是特意在等你呢，别误会啦！💢",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamEyeBallX": 0
+          }
+        },
+        {
+          "t": 0.35,
+          "ease": "easeOut",
+          "params": {
+            "ParamAngleX": 18,
+            "ParamAngleY": 6,
+            "ParamAngleZ": -8,
+            "ParamBodyAngleX": 9.5,
+            "ParamBodyAngleY": 3.0,
+            "ParamBodyAngleZ": 5.5,
+            "ParamHipShift": -0.55,
+            "ParamLegStepR": 0.72,
+            "ParamLegStepL": -0.15,
+            "ParamArmWave": -0.35,
+            "ParamArmWaveL": -0.35,
+            "ParamWristR": 22,
+            "ParamWristL": -22,
+            "ParamEyeBallX": -0.85,
+            "ParamCatEarTwitch": -0.8,
+            "ParamTailWag": 0.8
+          }
+        },
+        {
+          "t": 0.65,
+          "ease": "easeIn",
+          "params": {
+            "ParamAngleX": 20,
+            "ParamAngleY": 4,
+            "ParamAngleZ": -7,
+            "ParamBodyAngleX": 10.5,
+            "ParamBodyAngleY": -3.2,
+            "ParamBodyAngleZ": 6.0,
+            "ParamHipShift": -0.62,
+            "ParamLegStepR": -0.25,
+            "ParamLegStepL": -0.15,
+            "ParamArmWave": -0.38,
+            "ParamArmWaveL": -0.38,
+            "ParamEyeBallX": -0.9,
+            "ParamTailWag": -0.9
+          }
+        },
+        {
+          "t": 1.85,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 16,
+            "ParamAngleY": 2,
+            "ParamAngleZ": -5,
+            "ParamBodyAngleX": 8.0,
+            "ParamBodyAngleY": -1.0,
+            "ParamBodyAngleZ": 4.5,
+            "ParamHipShift": -0.45,
+            "ParamLegStepR": -0.2,
+            "ParamEyeBallX": -0.75,
+            "ParamTailWag": 0.65
+          }
+        },
+        {
+          "t": 3.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0,
+            "ParamWristR": 0,
+            "ParamWristL": 0,
+            "ParamEyeBallX": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamTailWag": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "cat_paw_nyan",
+      "name": "喵喵招财猫爪卖萌",
+      "icon": "🐾",
+      "duration": 3.2,
+      "loop": true,
+      "expr": "wink",
+      "poseR": "catpaw",
+      "poseL": "catpaw",
+      "speech": "喵呜～ 给主人招来满满的星光好运气！🐾",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -7,
+            "ParamAngleY": 4,
+            "ParamAngleZ": 10,
+            "ParamBodyAngleX": -5.5,
+            "ParamBodyAngleY": 3.2,
+            "ParamBodyAngleZ": -4.8,
+            "ParamHipShift": -0.52,
+            "ParamLegStepR": -0.42,
+            "ParamLegStepL": 0.25,
+            "ParamArmWave": 0.45,
+            "ParamArmWaveL": 0.1,
+            "ParamWristR": -28,
+            "ParamWristL": 16,
+            "ParamCatEarTwitch": 0.9,
+            "ParamTailWag": 0.95
+          }
+        },
+        {
+          "t": 0.8,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": -2.5,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": -3.0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": -0.35,
+            "ParamLegStepL": -0.35,
+            "ParamArmWave": 0.12,
+            "ParamArmWaveL": 0.12,
+            "ParamWristR": 22,
+            "ParamWristL": -22,
+            "ParamCatEarTwitch": -0.35,
+            "ParamTailWag": 0.0
+          }
+        },
+        {
+          "t": 1.6,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 7,
+            "ParamAngleY": 4,
+            "ParamAngleZ": -10,
+            "ParamBodyAngleX": 5.5,
+            "ParamBodyAngleY": 3.2,
+            "ParamBodyAngleZ": 4.8,
+            "ParamHipShift": 0.52,
+            "ParamLegStepR": 0.25,
+            "ParamLegStepL": -0.42,
+            "ParamArmWave": 0.1,
+            "ParamArmWaveL": 0.45,
+            "ParamWristR": 16,
+            "ParamWristL": -28,
+            "ParamCatEarTwitch": 0.9,
+            "ParamTailWag": -0.95
+          }
+        },
+        {
+          "t": 2.4,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": -2.5,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": -3.0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": -0.35,
+            "ParamLegStepL": -0.35,
+            "ParamArmWave": 0.15,
+            "ParamArmWaveL": 0.15,
+            "ParamWristR": -20,
+            "ParamWristL": 20,
+            "ParamCatEarTwitch": -0.35,
+            "ParamTailWag": 0.15
+          }
+        },
+        {
+          "t": 3.2,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -7,
+            "ParamAngleY": 4,
+            "ParamAngleZ": 10,
+            "ParamBodyAngleX": -5.5,
+            "ParamBodyAngleY": 3.2,
+            "ParamBodyAngleZ": -4.8,
+            "ParamHipShift": -0.52,
+            "ParamLegStepR": -0.42,
+            "ParamLegStepL": 0.25,
+            "ParamArmWave": 0.45,
+            "ParamArmWaveL": 0.1,
+            "ParamWristR": -28,
+            "ParamWristL": 16,
+            "ParamCatEarTwitch": 0.9,
+            "ParamTailWag": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "id": "star_magic_cast",
+      "name": "星芒星核魔法施放",
+      "icon": "🔮",
+      "duration": 3.4,
+      "loop": false,
+      "expr": "smug",
+      "poseR": "magic",
+      "poseL": "magic",
+      "speech": "星核共鸣启动！见证 Gemini 的星云魔法吧～ ✦",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": -2.0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0
+          }
+        },
+        {
+          "t": 0.75,
+          "ease": "easeOut",
+          "params": {
+            "ParamAngleX": -10,
+            "ParamAngleY": 5,
+            "ParamAngleZ": 9,
+            "ParamBodyAngleX": -6.5,
+            "ParamBodyAngleY": 4.2,
+            "ParamBodyAngleZ": -5.5,
+            "ParamHipShift": 0.55,
+            "ParamLegStepR": -0.38,
+            "ParamLegStepL": 0.55,
+            "ParamArmWave": 0.25,
+            "ParamArmWaveL": 0.55,
+            "ParamCatEarTwitch": 0.8,
+            "ParamTailWag": 0.95
+          }
+        },
+        {
+          "t": 1.85,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 6,
+            "ParamAngleY": 7,
+            "ParamAngleZ": -7,
+            "ParamBodyAngleX": 5.0,
+            "ParamBodyAngleY": 5.8,
+            "ParamBodyAngleZ": 4.5,
+            "ParamHipShift": -0.45,
+            "ParamLegStepR": 0.4,
+            "ParamLegStepL": -0.25,
+            "ParamArmWave": 0.15,
+            "ParamArmWaveL": 0.8,
+            "ParamCatEarTwitch": 0.95,
+            "ParamTailWag": -0.85
+          }
+        },
+        {
+          "t": 2.7,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -3,
+            "ParamAngleY": 2,
+            "ParamAngleZ": 4,
+            "ParamBodyAngleX": -2.0,
+            "ParamBodyAngleY": 1.5,
+            "ParamBodyAngleZ": -2.0,
+            "ParamHipShift": 0.18,
+            "ParamLegStepR": -0.15,
+            "ParamLegStepL": 0.15,
+            "ParamTailWag": 0.45
+          }
+        },
+        {
+          "t": 3.4,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamTailWag": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dizzy_stumble",
+      "name": "晕乎乎踉跄稳住",
+      "icon": "😵‍💫",
+      "duration": 3.2,
+      "loop": false,
+      "expr": "dizzy",
+      "poseR": "default",
+      "poseL": "default",
+      "speech": "呜哇哇…转得头好晕，差点站不稳啦！🌀",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0
+          }
+        },
+        {
+          "t": 0.55,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -15,
+            "ParamAngleY": -8,
+            "ParamAngleZ": -16,
+            "ParamBodyAngleX": -10.5,
+            "ParamBodyAngleY": -4.5,
+            "ParamBodyAngleZ": -8.5,
+            "ParamHipShift": -0.85,
+            "ParamLegStepR": 0.78,
+            "ParamLegStepL": -0.25,
+            "ParamArmWave": 0.75,
+            "ParamArmWaveL": 0.35,
+            "ParamWristR": 28,
+            "ParamWristL": -22,
+            "ParamCatEarTwitch": -0.85,
+            "ParamTailWag": -0.95
+          }
+        },
+        {
+          "t": 1.35,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 16,
+            "ParamAngleY": -6,
+            "ParamAngleZ": 17,
+            "ParamBodyAngleX": 10.5,
+            "ParamBodyAngleY": -5.0,
+            "ParamBodyAngleZ": 8.5,
+            "ParamHipShift": 0.85,
+            "ParamLegStepR": -0.25,
+            "ParamLegStepL": 0.82,
+            "ParamArmWave": 0.35,
+            "ParamArmWaveL": 0.78,
+            "ParamWristR": -24,
+            "ParamWristL": 28,
+            "ParamCatEarTwitch": -0.75,
+            "ParamTailWag": 0.95
+          }
+        },
+        {
+          "t": 2.15,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": -7,
+            "ParamAngleY": 4,
+            "ParamAngleZ": -8,
+            "ParamBodyAngleX": -4.5,
+            "ParamBodyAngleY": 2.5,
+            "ParamBodyAngleZ": -4.0,
+            "ParamHipShift": -0.35,
+            "ParamLegStepR": 0.35,
+            "ParamLegStepL": -0.15,
+            "ParamArmWave": 0.25,
+            "ParamArmWaveL": 0.25,
+            "ParamCatEarTwitch": 0.65,
+            "ParamTailWag": -0.45
+          }
+        },
+        {
+          "t": 3.2,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0,
+            "ParamWristR": 0,
+            "ParamWristL": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamTailWag": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleepy_doze",
+      "name": "软萌打瞌睡惊醒",
+      "icon": "😪",
+      "duration": 3.6,
+      "loop": false,
+      "expr": "sleepy",
+      "poseR": "default",
+      "poseL": "default",
+      "speech": "唔…好困呀… Zzz… 哇！我、我没睡着哦！",
+      "keyframes": [
+        {
+          "t": 0.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamCatEarTwitch": 0
+          }
+        },
+        {
+          "t": 1.0,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleY": -12,
+            "ParamAngleZ": 8,
+            "ParamBodyAngleX": 3.0,
+            "ParamBodyAngleY": -4.5,
+            "ParamBodyAngleZ": 4.8,
+            "ParamHipShift": 0.25,
+            "ParamLegStepR": -0.28,
+            "ParamLegStepL": -0.28,
+            "ParamArmWave": -0.18,
+            "ParamArmWaveL": -0.18,
+            "ParamCatEarTwitch": -0.7,
+            "ParamTailWag": -0.3
+          }
+        },
+        {
+          "t": 2.0,
+          "ease": "easeIn",
+          "params": {
+            "ParamAngleY": -18,
+            "ParamAngleZ": 12,
+            "ParamBodyAngleX": 5.0,
+            "ParamBodyAngleY": -7.8,
+            "ParamBodyAngleZ": 7.2,
+            "ParamHipShift": 0.4,
+            "ParamLegStepR": -0.45,
+            "ParamLegStepL": -0.45,
+            "ParamArmWave": -0.3,
+            "ParamArmWaveL": -0.3,
+            "ParamCatEarTwitch": -0.9,
+            "ParamTailWag": -0.45
+          }
+        },
+        {
+          "t": 2.42,
+          "ease": "easeOut",
+          "params": {
+            "ParamAngleY": 11,
+            "ParamAngleZ": -6,
+            "ParamBodyAngleX": -4.0,
+            "ParamBodyAngleY": 7.5,
+            "ParamBodyAngleZ": -4.8,
+            "ParamHipShift": -0.25,
+            "ParamLegStepR": 0.35,
+            "ParamLegStepL": 0.35,
+            "ParamCatEarTwitch": 1.0,
+            "ParamArmWave": 0.65,
+            "ParamArmWaveL": 0.65,
+            "ParamWristR": -22,
+            "ParamWristL": 22,
+            "ParamTailWag": 0.95
+          }
+        },
+        {
+          "t": 3.6,
+          "ease": "easeInOut",
+          "params": {
+            "ParamAngleY": 0,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamHipShift": 0,
+            "ParamLegStepR": 0,
+            "ParamLegStepL": 0,
+            "ParamCatEarTwitch": 0,
+            "ParamArmWave": 0,
+            "ParamArmWaveL": 0,
+            "ParamWristR": 0,
+            "ParamWristL": 0,
+            "ParamTailWag": 0
+          }
+        }
+      ]
+    }
+  ],
+  "physics3": {
+    "chains": [
+      {
+        "id": "rear_hair_L",
+        "stiffness": 18.0,
+        "damping": 0.88,
+        "gravity": 1.0
+      },
+      {
+        "id": "rear_hair_R",
+        "stiffness": 18.0,
+        "damping": 0.88,
+        "gravity": 1.0
+      },
+      {
+        "id": "side_hair",
+        "stiffness": 24.0,
+        "damping": 0.86,
+        "gravity": 1.0
+      },
+      {
+        "id": "front_bangs",
+        "stiffness": 32.0,
+        "damping": 0.84,
+        "gravity": 0.8
+      },
+      {
+        "id": "ahoge",
+        "stiffness": 38.0,
+        "damping": 0.78,
+        "gravity": 0.4
+      },
+      {
+        "id": "cat_ears",
+        "stiffness": 42.0,
+        "damping": 0.8,
+        "gravity": 0.3
+      },
+      {
+        "id": "hair_buns",
+        "stiffness": 28.0,
+        "damping": 0.85,
+        "gravity": 0.9
+      },
+      {
+        "id": "cat_tail",
+        "stiffness": 14.0,
+        "damping": 0.89,
+        "gravity": 0.6
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "rear_hair_mid",
+      "file": "layers/rear_hair_mid.png",
+      "zIndex": 10,
+      "group": "hair_back",
+      "role": "rear_hair_center",
+      "x": 307,
+      "y": 98,
+      "w": 251,
+      "h": 954,
+      "pivotX": 432,
+      "pivotY": 220
+    },
+    {
+      "id": "rear_hair_R",
+      "file": "layers/rear_hair_R.png",
+      "zIndex": 12,
+      "group": "hair_back",
+      "role": "rear_hair_right",
+      "x": 0,
+      "y": 198,
+      "w": 336,
+      "h": 822,
+      "pivotX": 320,
+      "pivotY": 260
+    },
+    {
+      "id": "prop_halo",
+      "file": "layers/prop_halo.png",
+      "zIndex": 12,
+      "group": "props",
+      "role": "prop_halo",
+      "x": 325,
+      "y": 24,
+      "w": 217,
+      "h": 87,
+      "pivotX": 432,
+      "pivotY": 68
+    },
+    {
+      "id": "rear_hair_L",
+      "file": "layers/rear_hair_L.png",
+      "zIndex": 13,
+      "group": "hair_back",
+      "role": "rear_hair_left",
+      "x": 529,
+      "y": 198,
+      "w": 335,
+      "h": 829,
+      "pivotX": 544,
+      "pivotY": 260
+    },
+    {
+      "id": "cat_tail",
+      "file": "layers/cat_tail.png",
+      "zIndex": 15,
+      "group": "body",
+      "role": "tail",
+      "x": 525,
+      "y": 874,
+      "w": 339,
+      "h": 278,
+      "pivotX": 590,
+      "pivotY": 965
+    },
+    {
+      "id": "ribbon_R",
+      "file": "layers/ribbon_R.png",
+      "zIndex": 20,
+      "group": "body",
+      "role": "ribbon_right",
+      "x": 72,
+      "y": 608,
+      "w": 287,
+      "h": 544,
+      "pivotX": 342,
+      "pivotY": 620
+    },
+    {
+      "id": "ribbon_L",
+      "file": "layers/ribbon_L.png",
+      "zIndex": 21,
+      "group": "body",
+      "role": "ribbon_left",
+      "x": 515,
+      "y": 621,
+      "w": 267,
+      "h": 531,
+      "pivotX": 522,
+      "pivotY": 620
+    },
+    {
+      "id": "hand_R",
+      "file": "layers/hand_R.png",
+      "zIndex": 22,
+      "group": "body",
+      "role": "hand_right",
+      "x": 88,
+      "y": 712,
+      "w": 159,
+      "h": 170,
+      "pivotX": 195,
+      "pivotY": 742
+    },
+    {
+      "id": "hand_L",
+      "file": "layers/hand_L.png",
+      "zIndex": 22,
+      "group": "body",
+      "role": "hand_left",
+      "x": 632,
+      "y": 712,
+      "w": 142,
+      "h": 145,
+      "pivotX": 669,
+      "pivotY": 742
+    },
+    {
+      "id": "hand_R_wave",
+      "file": "layers/hand_R_wave.png",
+      "zIndex": 22,
+      "group": "arms_pose",
+      "role": "hand_right_wave",
+      "x": 126,
+      "y": 311,
+      "w": 143,
+      "h": 190,
+      "pivotX": 222,
+      "pivotY": 468
+    },
+    {
+      "id": "hand_L_peace",
+      "file": "layers/hand_L_peace.png",
+      "zIndex": 22,
+      "group": "arms_pose",
+      "role": "hand_left_peace",
+      "x": 604,
+      "y": 355,
+      "w": 128,
+      "h": 180,
+      "pivotX": 658,
+      "pivotY": 498
+    },
+    {
+      "id": "hand_R_catpaw",
+      "file": "layers/hand_R_catpaw.png",
+      "zIndex": 22,
+      "group": "arms_pose",
+      "role": "hand_right_catpaw",
+      "x": 116,
+      "y": 408,
+      "w": 145,
+      "h": 123,
+      "pivotX": 218,
+      "pivotY": 492
+    },
+    {
+      "id": "hand_L_catpaw",
+      "file": "layers/hand_L_catpaw.png",
+      "zIndex": 22,
+      "group": "arms_pose",
+      "role": "hand_left_catpaw",
+      "x": 608,
+      "y": 463,
+      "w": 142,
+      "h": 109,
+      "pivotX": 650,
+      "pivotY": 532
+    },
+    {
+      "id": "arm_R",
+      "file": "layers/arm_R.png",
+      "zIndex": 23,
+      "group": "body",
+      "role": "arm_right",
+      "x": 88,
+      "y": 371,
+      "w": 295,
+      "h": 731,
+      "pivotX": 334,
+      "pivotY": 408
+    },
+    {
+      "id": "arm_L",
+      "file": "layers/arm_L.png",
+      "zIndex": 23,
+      "group": "body",
+      "role": "arm_left",
+      "x": 483,
+      "y": 371,
+      "w": 291,
+      "h": 731,
+      "pivotX": 530,
+      "pivotY": 408
+    },
+    {
+      "id": "arm_R_wave",
+      "file": "layers/arm_R_wave.png",
+      "zIndex": 23,
+      "group": "arms_pose",
+      "role": "arm_right_wave",
+      "x": 114,
+      "y": 372,
+      "w": 268,
+      "h": 593,
+      "pivotX": 334,
+      "pivotY": 408
+    },
+    {
+      "id": "arm_L_peace",
+      "file": "layers/arm_L_peace.png",
+      "zIndex": 23,
+      "group": "arms_pose",
+      "role": "arm_left_peace",
+      "x": 488,
+      "y": 372,
+      "w": 237,
+      "h": 631,
+      "pivotX": 530,
+      "pivotY": 408
+    },
+    {
+      "id": "arm_R_catpaw",
+      "file": "layers/arm_R_catpaw.png",
+      "zIndex": 23,
+      "group": "arms_pose",
+      "role": "arm_right_catpaw",
+      "x": 72,
+      "y": 367,
+      "w": 319,
+      "h": 785,
+      "pivotX": 334,
+      "pivotY": 408
+    },
+    {
+      "id": "arm_L_catpaw",
+      "file": "layers/arm_L_catpaw.png",
+      "zIndex": 23,
+      "group": "arms_pose",
+      "role": "arm_left_catpaw",
+      "x": 478,
+      "y": 367,
+      "w": 304,
+      "h": 785,
+      "pivotX": 530,
+      "pivotY": 408
+    },
+    {
+      "id": "leg_R",
+      "file": "layers/leg_R.png",
+      "zIndex": 24,
+      "group": "body",
+      "role": "leg_right",
+      "x": 228,
+      "y": 727,
+      "w": 208,
+      "h": 425,
+      "pivotX": 380,
+      "pivotY": 745
+    },
+    {
+      "id": "leg_L",
+      "file": "layers/leg_L.png",
+      "zIndex": 24,
+      "group": "body",
+      "role": "leg_left",
+      "x": 428,
+      "y": 727,
+      "w": 200,
+      "h": 425,
+      "pivotX": 484,
+      "pivotY": 745
+    },
+    {
+      "id": "torso_body",
+      "file": "layers/torso_body.png",
+      "zIndex": 25,
+      "group": "body",
+      "role": "torso",
+      "x": 306,
+      "y": 327,
+      "w": 255,
+      "h": 322,
+      "pivotX": 432,
+      "pivotY": 640
+    },
+    {
+      "id": "skirt_pleated",
+      "file": "layers/skirt_pleated.png",
+      "zIndex": 26,
+      "group": "body",
+      "role": "skirt",
+      "x": 228,
+      "y": 589,
+      "w": 400,
+      "h": 310,
+      "pivotX": 432,
+      "pivotY": 632
+    },
+    {
+      "id": "arms_heart",
+      "file": "layers/arms_heart.png",
+      "zIndex": 28,
+      "group": "arms_pose",
+      "role": "arms_heart",
+      "x": 168,
+      "y": 371,
+      "w": 542,
+      "h": 694,
+      "pivotX": 432,
+      "pivotY": 465
+    },
+    {
+      "id": "arm_R_cheek",
+      "file": "layers/arm_R_cheek.png",
+      "zIndex": 28,
+      "group": "arms_pose",
+      "role": "arm_right_cheek",
+      "x": 169,
+      "y": 297,
+      "w": 256,
+      "h": 666,
+      "pivotX": 334,
+      "pivotY": 408
+    },
+    {
+      "id": "arm_L_magic",
+      "file": "layers/arm_L_magic.png",
+      "zIndex": 28,
+      "group": "arms_pose",
+      "role": "arm_left_magic",
+      "x": 496,
+      "y": 374,
+      "w": 313,
+      "h": 635,
+      "pivotX": 530,
+      "pivotY": 408
+    },
+    {
+      "id": "hair_bun_R",
+      "file": "layers/hair_bun_R.png",
+      "zIndex": 38,
+      "group": "hair_front",
+      "role": "bun_right",
+      "x": 257,
+      "y": 154,
+      "w": 78,
+      "h": 118,
+      "pivotX": 318,
+      "pivotY": 198
+    },
+    {
+      "id": "hair_bun_L",
+      "file": "layers/hair_bun_L.png",
+      "zIndex": 39,
+      "group": "hair_front",
+      "role": "bun_left",
+      "x": 536,
+      "y": 150,
+      "w": 59,
+      "h": 115,
+      "pivotX": 552,
+      "pivotY": 198
+    },
+    {
+      "id": "cat_ear_R",
+      "file": "layers/cat_ear_R.png",
+      "zIndex": 42,
+      "group": "head",
+      "role": "cat_ear_right",
+      "x": 288,
+      "y": 75,
+      "w": 111,
+      "h": 118,
+      "pivotX": 348,
+      "pivotY": 152
+    },
+    {
+      "id": "cat_ear_L",
+      "file": "layers/cat_ear_L.png",
+      "zIndex": 43,
+      "group": "head",
+      "role": "cat_ear_left",
+      "x": 467,
+      "y": 75,
+      "w": 110,
+      "h": 118,
+      "pivotX": 516,
+      "pivotY": 152
+    },
+    {
+      "id": "face_base",
+      "file": "layers/face_base.png",
+      "zIndex": 45,
+      "group": "head",
+      "role": "face_base",
+      "x": 294,
+      "y": 94,
+      "w": 277,
+      "h": 277,
+      "pivotX": 432,
+      "pivotY": 345
+    },
+    {
+      "id": "blush_soft",
+      "file": "layers/blush_soft.png",
+      "zIndex": 50,
+      "group": "face",
+      "role": "blush_soft",
+      "x": 340,
+      "y": 273,
+      "w": 184,
+      "h": 43,
+      "pivotX": 432,
+      "pivotY": 294
+    },
+    {
+      "id": "blush_shy",
+      "file": "layers/blush_shy.png",
+      "zIndex": 51,
+      "group": "face",
+      "role": "blush_shy",
+      "x": 342,
+      "y": 273,
+      "w": 175,
+      "h": 42,
+      "pivotX": 432,
+      "pivotY": 294
+    },
+    {
+      "id": "mouth_neutral",
+      "file": "layers/mouth_neutral.png",
+      "zIndex": 54,
+      "group": "mouth",
+      "role": "mouth_neutral",
+      "x": 400,
+      "y": 282,
+      "w": 61,
+      "h": 33,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_happy",
+      "file": "layers/mouth_happy.png",
+      "zIndex": 55,
+      "group": "mouth",
+      "role": "mouth_happy",
+      "x": 403,
+      "y": 287,
+      "w": 55,
+      "h": 41,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_cat",
+      "file": "layers/mouth_cat.png",
+      "zIndex": 55,
+      "group": "mouth",
+      "role": "mouth_cat",
+      "x": 399,
+      "y": 282,
+      "w": 65,
+      "h": 34,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_O",
+      "file": "layers/mouth_O.png",
+      "zIndex": 56,
+      "group": "mouth",
+      "role": "mouth_O",
+      "x": 399,
+      "y": 282,
+      "w": 67,
+      "h": 48,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_pout",
+      "file": "layers/mouth_pout.png",
+      "zIndex": 56,
+      "group": "mouth",
+      "role": "mouth_pout",
+      "x": 399,
+      "y": 282,
+      "w": 67,
+      "h": 36,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_love",
+      "file": "layers/mouth_love.png",
+      "zIndex": 56,
+      "group": "mouth",
+      "role": "mouth_love",
+      "x": 399,
+      "y": 282,
+      "w": 67,
+      "h": 46,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_blep",
+      "file": "layers/mouth_blep.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_blep",
+      "x": 399,
+      "y": 282,
+      "w": 66,
+      "h": 50,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_sleepy",
+      "file": "layers/mouth_sleepy.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_sleepy",
+      "x": 400,
+      "y": 282,
+      "w": 64,
+      "h": 48,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_smug",
+      "file": "layers/mouth_smug.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_smug",
+      "x": 400,
+      "y": 282,
+      "w": 60,
+      "h": 34,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_cry",
+      "file": "layers/mouth_cry.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_cry",
+      "x": 399,
+      "y": 282,
+      "w": 66,
+      "h": 39,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_angry",
+      "file": "layers/mouth_angry.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_angry",
+      "x": 399,
+      "y": 282,
+      "w": 67,
+      "h": 40,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_dizzy",
+      "file": "layers/mouth_dizzy.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_dizzy",
+      "x": 399,
+      "y": 282,
+      "w": 66,
+      "h": 42,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "eye_R_open",
+      "file": "layers/eye_R_open.png",
+      "zIndex": 58,
+      "group": "eyes",
+      "role": "eye_right_open",
+      "x": 346,
+      "y": 230,
+      "w": 83,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_open",
+      "file": "layers/eye_L_open.png",
+      "zIndex": 59,
+      "group": "eyes",
+      "role": "eye_left_open",
+      "x": 436,
+      "y": 230,
+      "w": 83,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "iris_pink_R",
+      "file": "layers/iris_pink_R.png",
+      "zIndex": 60,
+      "group": "eyes",
+      "role": "iris_right",
+      "x": 371,
+      "y": 243,
+      "w": 43,
+      "h": 43,
+      "pivotX": 392,
+      "pivotY": 264
+    },
+    {
+      "id": "iris_gold_L",
+      "file": "layers/iris_gold_L.png",
+      "zIndex": 61,
+      "group": "eyes",
+      "role": "iris_left",
+      "x": 451,
+      "y": 243,
+      "w": 43,
+      "h": 43,
+      "pivotX": 472,
+      "pivotY": 264
+    },
+    {
+      "id": "eye_R_happy",
+      "file": "layers/eye_R_happy.png",
+      "zIndex": 62,
+      "group": "eyes_expr",
+      "role": "eye_right_happy",
+      "x": 350,
+      "y": 230,
+      "w": 79,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_happy",
+      "file": "layers/eye_L_happy.png",
+      "zIndex": 62,
+      "group": "eyes_expr",
+      "role": "eye_left_happy",
+      "x": 436,
+      "y": 230,
+      "w": 79,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_wink",
+      "file": "layers/eye_R_wink.png",
+      "zIndex": 63,
+      "group": "eyes_expr",
+      "role": "eye_right_wink",
+      "x": 349,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_wink",
+      "file": "layers/eye_L_wink.png",
+      "zIndex": 63,
+      "group": "eyes_expr",
+      "role": "eye_left_wink",
+      "x": 436,
+      "y": 230,
+      "w": 79,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_star",
+      "file": "layers/eye_R_star.png",
+      "zIndex": 64,
+      "group": "eyes_expr",
+      "role": "eye_right_star",
+      "x": 348,
+      "y": 230,
+      "w": 81,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_star",
+      "file": "layers/eye_L_star.png",
+      "zIndex": 64,
+      "group": "eyes_expr",
+      "role": "eye_left_star",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_shy",
+      "file": "layers/eye_R_shy.png",
+      "zIndex": 65,
+      "group": "eyes_expr",
+      "role": "eye_right_shy",
+      "x": 350,
+      "y": 230,
+      "w": 79,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_shy",
+      "file": "layers/eye_L_shy.png",
+      "zIndex": 65,
+      "group": "eyes_expr",
+      "role": "eye_left_shy",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_love",
+      "file": "layers/eye_R_love.png",
+      "zIndex": 66,
+      "group": "eyes_expr",
+      "role": "eye_right_love",
+      "x": 350,
+      "y": 230,
+      "w": 79,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_love",
+      "file": "layers/eye_L_love.png",
+      "zIndex": 66,
+      "group": "eyes_expr",
+      "role": "eye_left_love",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_blep",
+      "file": "layers/eye_R_blep.png",
+      "zIndex": 67,
+      "group": "eyes_expr",
+      "role": "eye_right_blep",
+      "x": 347,
+      "y": 230,
+      "w": 82,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_blep",
+      "file": "layers/eye_L_blep.png",
+      "zIndex": 67,
+      "group": "eyes_expr",
+      "role": "eye_left_blep",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_sleepy",
+      "file": "layers/eye_R_sleepy.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_right_sleepy",
+      "x": 350,
+      "y": 230,
+      "w": 79,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_sleepy",
+      "file": "layers/eye_L_sleepy.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_left_sleepy",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_smug",
+      "file": "layers/eye_R_smug.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_right_smug",
+      "x": 348,
+      "y": 230,
+      "w": 81,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_smug",
+      "file": "layers/eye_L_smug.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_left_smug",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_cry",
+      "file": "layers/eye_R_cry.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_right_cry",
+      "x": 345,
+      "y": 230,
+      "w": 84,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_cry",
+      "file": "layers/eye_L_cry.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_left_cry",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_angry",
+      "file": "layers/eye_R_angry.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_right_angry",
+      "x": 350,
+      "y": 230,
+      "w": 79,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_angry",
+      "file": "layers/eye_L_angry.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_left_angry",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_dizzy",
+      "file": "layers/eye_R_dizzy.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_right_dizzy",
+      "x": 350,
+      "y": 230,
+      "w": 79,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_dizzy",
+      "file": "layers/eye_L_dizzy.png",
+      "zIndex": 68,
+      "group": "eyes_expr",
+      "role": "eye_left_dizzy",
+      "x": 436,
+      "y": 230,
+      "w": 80,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "side_hair_R",
+      "file": "layers/side_hair_R.png",
+      "zIndex": 72,
+      "group": "hair_front",
+      "role": "side_hair_right",
+      "x": 306,
+      "y": 266,
+      "w": 93,
+      "h": 266,
+      "pivotX": 355,
+      "pivotY": 280
+    },
+    {
+      "id": "side_hair_L",
+      "file": "layers/side_hair_L.png",
+      "zIndex": 73,
+      "group": "hair_front",
+      "role": "side_hair_left",
+      "x": 466,
+      "y": 266,
+      "w": 93,
+      "h": 266,
+      "pivotX": 508,
+      "pivotY": 280
+    },
+    {
+      "id": "prop_glasses",
+      "file": "layers/prop_glasses.png",
+      "zIndex": 78,
+      "group": "props",
+      "role": "prop_glasses",
+      "x": 345,
+      "y": 238,
+      "w": 172,
+      "h": 62,
+      "pivotX": 432,
+      "pivotY": 266
+    },
+    {
+      "id": "front_bangs",
+      "file": "layers/front_bangs.png",
+      "zIndex": 78,
+      "group": "hair_front",
+      "role": "front_bangs",
+      "x": 300,
+      "y": 96,
+      "w": 279,
+      "h": 171,
+      "pivotX": 432,
+      "pivotY": 175
+    },
+    {
+      "id": "eyebrow_R",
+      "file": "layers/eyebrow_R.png",
+      "zIndex": 80,
+      "group": "face",
+      "role": "eyebrow_right",
+      "x": 372,
+      "y": 208,
+      "w": 30,
+      "h": 33,
+      "pivotX": 388,
+      "pivotY": 224
+    },
+    {
+      "id": "eyebrow_L",
+      "file": "layers/eyebrow_L.png",
+      "zIndex": 81,
+      "group": "face",
+      "role": "eyebrow_left",
+      "x": 450,
+      "y": 209,
+      "w": 43,
+      "h": 32,
+      "pivotX": 476,
+      "pivotY": 224
+    },
+    {
+      "id": "ahoge",
+      "file": "layers/ahoge.png",
+      "zIndex": 82,
+      "group": "hair_front",
+      "role": "ahoge",
+      "x": 387,
+      "y": 43,
+      "w": 103,
+      "h": 75,
+      "pivotX": 425,
+      "pivotY": 102
+    },
+    {
+      "id": "prop_star_orb",
+      "file": "layers/prop_star_orb.png",
+      "zIndex": 86,
+      "group": "props",
+      "role": "prop_star_orb",
+      "x": 617,
+      "y": 250,
+      "w": 193,
+      "h": 192,
+      "pivotX": 712,
+      "pivotY": 342
+    }
+  ]
+}
