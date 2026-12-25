@@ -1,4 +1,6 @@
-# Gemini Catgirl Live2D Studio 🐱✨
+# Gemini Catgirl Live2D Studio · 基米奈猫娘
+
+**开源 122 层 WebGL2 Live2D 皮套与本地面捕工作台** · Open-Source 122-Layer WebGL2 Live2D Rig & Local Face-Tracking Studio
 
 [![Version](https://img.shields.io/badge/Release-v8.0-6366f1?style=flat-square)](./rig.json)
 [![WebGL2](https://img.shields.io/badge/Renderer-WebGL2%20Stencil%20Clip-7c3aed?style=flat-square)](./index.html)
