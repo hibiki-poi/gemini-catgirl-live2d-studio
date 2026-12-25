@@ -12,8 +12,29 @@
 
 ---
 
+## 🎬 动作实机预览 / Live Motion Previews
+
+| 挥手打招呼 · 独立手腕<br>Greet & Wave | 喵喵招财猫爪卖萌<br>Cat-Paw Nyan | 星芒星核魔法施放<br>Star Magic Cast |
+| :---: | :---: | :---: |
+| ![Greet Wave](./demo_greet_wave.gif) | ![Cat Paw](./demo_cat_paw.gif) | ![Star Magic](./demo_star_magic.gif) |
+
+---
+
+## 🧩 79 层透明底拆件与骨骼架构 / 79-Layer Decomposition & Rig
+
+![79-Layer RGBA Decomposition & Rig](./preview_layers_exploded.png)
+
+## 🎭 12 套独立表情拆分 / 12 Expressions Showcase
+
+![12 Expressions Showcase](./preview_expressions_grid.png)
+
+---
+
 ## 🎮 能玩到什么 / What's Inside
 
+- **📷 浏览器本地摄像头实时面捕 / Built-in Webcam Face Tracking (MediaPipe)**
+  - 点击顶部 `📷 面捕` 即可直接调用电脑摄像头，纯前端本地运算（视频画面不上传任何服务器），实时追踪转头（X/Y/Z）、单双眨眼、眼球视线、张嘴口型同步、挑眉和微笑猫耳抖动，附带画中画预览与 `🎯 校准中心` 按钮。
+  - Click `📷 面捕` in the top bar for zero-install webcam face tracking powered by MediaPipe FaceLandmarker (100% local in-browser inference; no video is uploaded). Drives head yaw/pitch/roll, independent left/right blink & wink, gaze, mouth lip-sync, brow/ear perk, with a mini PiP preview and one-click center calibration.
 - **真·拆件全身可动（79 层透明 RGBA） / 79 Independent Transparent RGBA Layers**
   - 不只是立绘整体晃动：拆出了三段后发、猫尾、星空衣摆缎带、独立左右腿（髋+膝联动）、独立褶裙、上半身躯干、前发刘海（带动态投影）、双猫耳、呆毛、粉金异色瞳，以及多套独立手臂与手腕。
   - Not a static PNG wobble: split into 3-segment rear hair, cat tail, starry coat ribbons, articulated left/right legs (hip + knee), independent pleated skirt, torso, bangs with dynamic forehead shadow, cat ears, ahoge, heterochromia eyes (pink/gold), and multi-pose articulated arms & wrists.
@@ -74,6 +95,9 @@ python build_studio_html.py
 ├── gemini_catgirl_live2d_layers_79.zip  # 79 张独立透明底 RGBA PNG 拆件 + 原画底图
 ├── build_studio_html.py                 # 将图层与模板重新打包为单文件 index.html
 ├── build_live2d_project.py              # 透明件提取与 rig.json 生成脚本
+├── preview_layers_exploded.png          # 79 层拆件与骨骼架构示意图
+├── preview_expressions_grid.png         # 12 套表情拆分总览图
+├── demo_*.gif                           # 挥手 / 招财猫爪 / 星芒魔法 3 组实机动作 GIF
 ├── requirements.txt                     # Python 依赖（OpenCV / NumPy / Pillow）
 ├── LICENSE                              # 开源协议（代码 MIT / 美术素材 CC BY-NC-SA 4.0）
 └── README.md                            # 本说明文档
