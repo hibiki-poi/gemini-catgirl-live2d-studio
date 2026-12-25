@@ -13,7 +13,9 @@
     "bodyPivot": [
       432,
       760
-    ]
+    ],
+    "layerCount": 122,
+    "version": "v8.0-gpu-sclera-clip-outfit-clean"
   },
   "parameters": [
     {
@@ -286,6 +288,69 @@
       "mouthMode": "dizzy",
       "blush": 0.7,
       "fx": "dizzy"
+    },
+    {
+      "id": "money",
+      "name": "财迷￥￥眼",
+      "icon": "🤑",
+      "eyeMode": "money",
+      "mouthMode": "money",
+      "browMode": "surprised",
+      "blushMode": "shy"
+    },
+    {
+      "id": "deadpan",
+      "name": "豆豆眼无语",
+      "icon": "😑",
+      "eyeMode": "deadpan",
+      "mouthMode": "deadpan",
+      "browMode": "neutral",
+      "blushMode": "none"
+    },
+    {
+      "id": "sparkle_beg",
+      "name": "星星眼求投币",
+      "icon": "🥺",
+      "eyeMode": "sparkle_beg",
+      "mouthMode": "sparkle_beg",
+      "browMode": "cry",
+      "blushMode": "shy"
+    },
+    {
+      "id": "puffer_nya",
+      "name": "猫猫骄傲>ω<",
+      "icon": "😆",
+      "eyeMode": "puffer_nya",
+      "mouthMode": "puffer_nya",
+      "browMode": "smug",
+      "blushMode": "soft"
+    },
+    {
+      "id": "haqi",
+      "name": "奶凶哈气",
+      "icon": "😾",
+      "eyeMode": "haqi",
+      "mouthMode": "haqi",
+      "browMode": "angry",
+      "blushMode": "shy"
+    },
+    {
+      "id": "laowu",
+      "name": "委屈老吴",
+      "icon": "🙀",
+      "eyeMode": "laowu",
+      "mouthMode": "laowu",
+      "browMode": "cry",
+      "blushMode": "shy"
+    },
+    {
+      "id": "neige",
+      "name": "嚼嚼内个",
+      "icon": "😼",
+      "eyeMode": "neige",
+      "mouthMode": "neige",
+      "browMode": "neutral",
+      "blushMode": "soft"
     }
   ],
   "motions": [
@@ -749,7 +814,10 @@
             "ParamLegStepR": 0,
             "ParamLegStepL": 0,
             "ParamCatEarTwitch": 0,
-            "ParamMouthOpenY": 0
+            "ParamMouthOpenY": 0,
+            "ParamAngleY": 5,
+            "ParamTailWag": 0.95,
+            "ParamWristL": 10
           }
         },
         {
@@ -832,7 +900,12 @@
             "ParamBodyAngleZ": 1.5,
             "ParamHipShift": 0.15,
             "ParamLegStepR": -0.15,
-            "ParamMouthOpenY": 0.15
+            "ParamMouthOpenY": 0.15,
+            "ParamAngleY": 2.3612,
+            "ParamCatEarTwitch": 0.3542,
+            "ParamLegStepL": 0.0378,
+            "ParamTailWag": 0.4486,
+            "ParamWristL": 5.6668
           }
         },
         {
@@ -881,7 +954,10 @@
             "ParamBodyAngleZ": 0,
             "ParamHipShift": 0,
             "ParamLegStepR": 0,
-            "ParamLegStepL": 0
+            "ParamLegStepL": 0,
+            "ParamAngleY": -5,
+            "ParamCatEarTwitch": 0.7,
+            "ParamTailWag": 0.9
           }
         },
         {
@@ -977,7 +1053,13 @@
             "ParamHipShift": 0,
             "ParamLegStepR": 0,
             "ParamLegStepL": 0,
-            "ParamCatEarTwitch": 0
+            "ParamCatEarTwitch": 0,
+            "ParamAngleY": 5,
+            "ParamArmWave": 0.32,
+            "ParamArmWaveL": 0.42,
+            "ParamTailWag": 1.0,
+            "ParamWristL": 24,
+            "ParamWristR": -16
           }
         },
         {
@@ -1088,7 +1170,15 @@
             "ParamLegStepR": 0,
             "ParamLegStepL": 0,
             "ParamArmWave": 0,
-            "ParamArmWaveL": 0
+            "ParamArmWaveL": 0,
+            "ParamAngleZ": 6,
+            "ParamBodyAngleX": -2.5,
+            "ParamBrowLY": 0.85,
+            "ParamBrowRY": 0.85,
+            "ParamCatEarTwitch": -0.7,
+            "ParamTailWag": -0.55,
+            "ParamWristL": 24,
+            "ParamWristR": -24
           }
         },
         {
@@ -1105,7 +1195,12 @@
             "ParamArmWave": -0.25,
             "ParamArmWaveL": -0.25,
             "ParamCatEarTwitch": -0.7,
-            "ParamTailWag": -0.55
+            "ParamTailWag": -0.55,
+            "ParamAngleZ": 6.0,
+            "ParamBrowLY": 0.85,
+            "ParamBrowRY": 0.85,
+            "ParamWristL": 24.0,
+            "ParamWristR": -24.0
           }
         },
         {
@@ -1146,7 +1241,10 @@
             "ParamArmWaveL": 0.48,
             "ParamWristR": 20,
             "ParamWristL": -18,
-            "ParamTailWag": -0.85
+            "ParamTailWag": -0.85,
+            "ParamBrowLY": 0.5271,
+            "ParamBrowRY": 0.5271,
+            "ParamCatEarTwitch": 0.6202
           }
         },
         {
@@ -1195,7 +1293,15 @@
             "ParamBodyAngleZ": 0,
             "ParamHipShift": 0,
             "ParamLegStepR": 0,
-            "ParamEyeBallX": 0
+            "ParamEyeBallX": 0,
+            "ParamAngleZ": -8,
+            "ParamArmWave": -0.35,
+            "ParamArmWaveL": -0.35,
+            "ParamCatEarTwitch": -0.8,
+            "ParamLegStepL": -0.15,
+            "ParamTailWag": 0.8,
+            "ParamWristL": -22,
+            "ParamWristR": 22
           }
         },
         {
@@ -1236,7 +1342,10 @@
             "ParamArmWave": -0.38,
             "ParamArmWaveL": -0.38,
             "ParamEyeBallX": -0.9,
-            "ParamTailWag": -0.9
+            "ParamTailWag": -0.9,
+            "ParamCatEarTwitch": -0.7716,
+            "ParamWristL": -21.218,
+            "ParamWristR": 21.218
           }
         },
         {
@@ -1252,7 +1361,13 @@
             "ParamHipShift": -0.45,
             "ParamLegStepR": -0.2,
             "ParamEyeBallX": -0.75,
-            "ParamTailWag": 0.65
+            "ParamTailWag": 0.65,
+            "ParamArmWave": -0.1839,
+            "ParamArmWaveL": -0.1839,
+            "ParamCatEarTwitch": -0.3212,
+            "ParamLegStepL": -0.0726,
+            "ParamWristL": -8.8334,
+            "ParamWristR": 8.8334
           }
         },
         {
@@ -1404,7 +1519,7 @@
       "duration": 3.4,
       "loop": false,
       "expr": "smug",
-      "poseR": "magic",
+      "poseR": "default",
       "poseL": "magic",
       "speech": "星核共鸣启动！见证 Gemini 的星云魔法吧～ ✦",
       "keyframes": [
@@ -1420,7 +1535,11 @@
             "ParamBodyAngleZ": 0,
             "ParamHipShift": 0,
             "ParamLegStepR": 0,
-            "ParamLegStepL": 0
+            "ParamLegStepL": 0,
+            "ParamArmWave": 0.25,
+            "ParamArmWaveL": 0.55,
+            "ParamCatEarTwitch": 0.8,
+            "ParamTailWag": 0.95
           }
         },
         {
@@ -1474,7 +1593,10 @@
             "ParamHipShift": 0.18,
             "ParamLegStepR": -0.15,
             "ParamLegStepL": 0.15,
-            "ParamTailWag": 0.45
+            "ParamTailWag": 0.45,
+            "ParamArmWave": 0.0641,
+            "ParamArmWaveL": 0.3421,
+            "ParamCatEarTwitch": 0.4063
           }
         },
         {
@@ -1519,7 +1641,15 @@
             "ParamBodyAngleZ": 0,
             "ParamHipShift": 0,
             "ParamLegStepR": 0,
-            "ParamLegStepL": 0
+            "ParamLegStepL": 0,
+            "ParamAngleY": -8,
+            "ParamArmWave": 0.75,
+            "ParamArmWaveL": 0.35,
+            "ParamBodyAngleY": -4.5,
+            "ParamCatEarTwitch": -0.85,
+            "ParamTailWag": -0.95,
+            "ParamWristL": -22,
+            "ParamWristR": 28
           }
         },
         {
@@ -1580,7 +1710,9 @@
             "ParamArmWave": 0.25,
             "ParamArmWaveL": 0.25,
             "ParamCatEarTwitch": 0.65,
-            "ParamTailWag": -0.45
+            "ParamTailWag": -0.45,
+            "ParamWristL": 16.8206,
+            "ParamWristR": -14.4176
           }
         },
         {
@@ -1628,7 +1760,13 @@
             "ParamHipShift": 0,
             "ParamLegStepR": 0,
             "ParamLegStepL": 0,
-            "ParamCatEarTwitch": 0
+            "ParamCatEarTwitch": 0,
+            "ParamArmWave": -0.18,
+            "ParamArmWaveL": -0.18,
+            "ParamBodyAngleX": 3.0,
+            "ParamTailWag": -0.3,
+            "ParamWristL": 22,
+            "ParamWristR": -22
           }
         },
         {
@@ -1646,7 +1784,9 @@
             "ParamArmWave": -0.18,
             "ParamArmWaveL": -0.18,
             "ParamCatEarTwitch": -0.7,
-            "ParamTailWag": -0.3
+            "ParamTailWag": -0.3,
+            "ParamWristL": 22.0,
+            "ParamWristR": -22.0
           }
         },
         {
@@ -1664,7 +1804,9 @@
             "ParamArmWave": -0.3,
             "ParamArmWaveL": -0.3,
             "ParamCatEarTwitch": -0.9,
-            "ParamTailWag": -0.45
+            "ParamTailWag": -0.45,
+            "ParamWristL": 22.0,
+            "ParamWristR": -22.0
           }
         },
         {
@@ -1769,10 +1911,10 @@
       "zIndex": 10,
       "group": "hair_back",
       "role": "rear_hair_center",
-      "x": 307,
-      "y": 98,
-      "w": 251,
-      "h": 954,
+      "x": 219,
+      "y": 100,
+      "w": 427,
+      "h": 950,
       "pivotX": 432,
       "pivotY": 220
     },
@@ -1821,12 +1963,12 @@
       "zIndex": 15,
       "group": "body",
       "role": "tail",
-      "x": 525,
-      "y": 874,
-      "w": 339,
-      "h": 278,
-      "pivotX": 590,
-      "pivotY": 965
+      "x": 708,
+      "y": 918,
+      "w": 156,
+      "h": 234,
+      "pivotX": 726,
+      "pivotY": 956
     },
     {
       "id": "ribbon_R",
@@ -1860,12 +2002,12 @@
       "zIndex": 22,
       "group": "body",
       "role": "hand_right",
-      "x": 88,
-      "y": 712,
-      "w": 159,
-      "h": 170,
-      "pivotX": 195,
-      "pivotY": 742
+      "x": 90,
+      "y": 714,
+      "w": 105,
+      "h": 141,
+      "pivotX": 193,
+      "pivotY": 775
     },
     {
       "id": "hand_L",
@@ -1873,12 +2015,12 @@
       "zIndex": 22,
       "group": "body",
       "role": "hand_left",
-      "x": 632,
-      "y": 712,
-      "w": 142,
-      "h": 145,
-      "pivotX": 669,
-      "pivotY": 742
+      "x": 665,
+      "y": 714,
+      "w": 107,
+      "h": 141,
+      "pivotX": 682,
+      "pivotY": 743
     },
     {
       "id": "hand_R_wave",
@@ -1886,12 +2028,12 @@
       "zIndex": 22,
       "group": "arms_pose",
       "role": "hand_right_wave",
-      "x": 126,
-      "y": 311,
-      "w": 143,
-      "h": 190,
-      "pivotX": 222,
-      "pivotY": 468
+      "x": 128,
+      "y": 313,
+      "w": 117,
+      "h": 186,
+      "pivotX": 233,
+      "pivotY": 479
     },
     {
       "id": "hand_L_peace",
@@ -1899,12 +2041,12 @@
       "zIndex": 22,
       "group": "arms_pose",
       "role": "hand_left_peace",
-      "x": 604,
-      "y": 355,
-      "w": 128,
-      "h": 180,
-      "pivotX": 658,
-      "pivotY": 498
+      "x": 635,
+      "y": 357,
+      "w": 94,
+      "h": 176,
+      "pivotX": 641,
+      "pivotY": 513
     },
     {
       "id": "hand_R_catpaw",
@@ -1912,12 +2054,12 @@
       "zIndex": 22,
       "group": "arms_pose",
       "role": "hand_right_catpaw",
-      "x": 116,
-      "y": 408,
-      "w": 145,
-      "h": 123,
-      "pivotX": 218,
-      "pivotY": 492
+      "x": 118,
+      "y": 410,
+      "w": 108,
+      "h": 119,
+      "pivotX": 217,
+      "pivotY": 509
     },
     {
       "id": "hand_L_catpaw",
@@ -1925,12 +2067,12 @@
       "zIndex": 22,
       "group": "arms_pose",
       "role": "hand_left_catpaw",
-      "x": 608,
-      "y": 463,
-      "w": 142,
-      "h": 109,
-      "pivotX": 650,
-      "pivotY": 532
+      "x": 641,
+      "y": 465,
+      "w": 106,
+      "h": 104,
+      "pivotX": 645,
+      "pivotY": 546
     },
     {
       "id": "arm_R",
@@ -2016,10 +2158,10 @@
       "zIndex": 24,
       "group": "body",
       "role": "leg_right",
-      "x": 228,
-      "y": 727,
-      "w": 208,
-      "h": 425,
+      "x": 231,
+      "y": 734,
+      "w": 200,
+      "h": 418,
       "pivotX": 380,
       "pivotY": 745
     },
@@ -2029,10 +2171,10 @@
       "zIndex": 24,
       "group": "body",
       "role": "leg_left",
-      "x": 428,
-      "y": 727,
-      "w": 200,
-      "h": 425,
+      "x": 434,
+      "y": 737,
+      "w": 192,
+      "h": 415,
       "pivotX": 484,
       "pivotY": 745
     },
@@ -2073,20 +2215,7 @@
       "w": 542,
       "h": 694,
       "pivotX": 432,
-      "pivotY": 465
-    },
-    {
-      "id": "arm_R_cheek",
-      "file": "layers/arm_R_cheek.png",
-      "zIndex": 28,
-      "group": "arms_pose",
-      "role": "arm_right_cheek",
-      "x": 169,
-      "y": 297,
-      "w": 256,
-      "h": 666,
-      "pivotX": 334,
-      "pivotY": 408
+      "pivotY": 420
     },
     {
       "id": "arm_L_magic",
@@ -2094,12 +2223,82 @@
       "zIndex": 28,
       "group": "arms_pose",
       "role": "arm_left_magic",
-      "x": 496,
-      "y": 374,
-      "w": 313,
-      "h": 635,
+      "x": 498,
+      "y": 376,
+      "w": 309,
+      "h": 631,
       "pivotX": 530,
       "pivotY": 408
+    },
+    {
+      "id": "outfit_maid_body",
+      "file": "layers/outfit_maid_body.png",
+      "zIndex": 37,
+      "group": "outfit",
+      "role": "outfit_maid_body",
+      "x": 0,
+      "y": 322,
+      "w": 772,
+      "h": 830,
+      "pivotX": 432,
+      "pivotY": 680,
+      "outfit": "maid"
+    },
+    {
+      "id": "outfit_hoodie_body",
+      "file": "layers/outfit_hoodie_body.png",
+      "zIndex": 37,
+      "group": "outfit",
+      "role": "outfit_hoodie_body",
+      "x": 89,
+      "y": 327,
+      "w": 683,
+      "h": 825,
+      "pivotX": 432,
+      "pivotY": 680,
+      "outfit": "hoodie"
+    },
+    {
+      "id": "outfit_claude_body",
+      "file": "layers/outfit_claude_body.png",
+      "zIndex": 37,
+      "group": "outfit",
+      "role": "outfit_claude_body",
+      "x": 89,
+      "y": 321,
+      "w": 683,
+      "h": 831,
+      "pivotX": 432,
+      "pivotY": 680,
+      "outfit": "claude"
+    },
+    {
+      "id": "outfit_gpt_body",
+      "file": "layers/outfit_gpt_body.png",
+      "zIndex": 37,
+      "group": "outfit",
+      "role": "outfit_gpt_body",
+      "x": 89,
+      "y": 327,
+      "w": 683,
+      "h": 825,
+      "pivotX": 432,
+      "pivotY": 680,
+      "outfit": "gpt"
+    },
+    {
+      "id": "outfit_deepseek_body",
+      "file": "layers/outfit_deepseek_body.png",
+      "zIndex": 37,
+      "group": "outfit",
+      "role": "outfit_deepseek_body",
+      "x": 89,
+      "y": 328,
+      "w": 683,
+      "h": 824,
+      "pivotX": 432,
+      "pivotY": 680,
+      "outfit": "deepseek"
     },
     {
       "id": "hair_bun_R",
@@ -2185,10 +2384,10 @@
       "zIndex": 51,
       "group": "face",
       "role": "blush_shy",
-      "x": 342,
-      "y": 273,
-      "w": 175,
-      "h": 42,
+      "x": 344,
+      "y": 264,
+      "w": 171,
+      "h": 50,
       "pivotX": 432,
       "pivotY": 294
     },
@@ -2250,10 +2449,10 @@
       "zIndex": 56,
       "group": "mouth",
       "role": "mouth_pout",
-      "x": 399,
-      "y": 282,
-      "w": 67,
-      "h": 36,
+      "x": 400,
+      "y": 301,
+      "w": 64,
+      "h": 15,
       "pivotX": 432,
       "pivotY": 308
     },
@@ -2269,6 +2468,71 @@
       "h": 46,
       "pivotX": 432,
       "pivotY": 308
+    },
+    {
+      "id": "face_gloom_deadpan",
+      "file": "layers/face_gloom_deadpan.png",
+      "zIndex": 56,
+      "group": "face",
+      "role": "face_gloom_deadpan",
+      "x": 353,
+      "y": 198,
+      "w": 158,
+      "h": 79,
+      "pivotX": 432,
+      "pivotY": 238
+    },
+    {
+      "id": "mouth_vowel_a",
+      "file": "layers/mouth_vowel_a.png",
+      "zIndex": 56,
+      "group": "mouth",
+      "role": "mouth_vowel_a",
+      "x": 402,
+      "y": 293,
+      "w": 57,
+      "h": 35,
+      "pivotX": 432,
+      "pivotY": 304
+    },
+    {
+      "id": "mouth_vowel_i",
+      "file": "layers/mouth_vowel_i.png",
+      "zIndex": 56,
+      "group": "mouth",
+      "role": "mouth_vowel_i",
+      "x": 401,
+      "y": 302,
+      "w": 58,
+      "h": 20,
+      "pivotX": 432,
+      "pivotY": 311
+    },
+    {
+      "id": "mouth_vowel_u",
+      "file": "layers/mouth_vowel_u.png",
+      "zIndex": 56,
+      "group": "mouth",
+      "role": "mouth_vowel_u",
+      "x": 410,
+      "y": 293,
+      "w": 45,
+      "h": 30,
+      "pivotX": 432,
+      "pivotY": 304
+    },
+    {
+      "id": "mouth_vowel_e",
+      "file": "layers/mouth_vowel_e.png",
+      "zIndex": 56,
+      "group": "mouth",
+      "role": "mouth_vowel_e",
+      "x": 402,
+      "y": 293,
+      "w": 58,
+      "h": 28,
+      "pivotX": 432,
+      "pivotY": 304
     },
     {
       "id": "mouth_blep",
@@ -2349,15 +2613,223 @@
       "pivotY": 308
     },
     {
+      "id": "eye_R_sclera_mask",
+      "file": "layers/eye_R_sclera_mask.png",
+      "zIndex": 57,
+      "group": "masks",
+      "role": "eye_R_sclera_mask",
+      "x": 354,
+      "y": 234,
+      "w": 72,
+      "h": 54,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_sclera_mask",
+      "file": "layers/eye_L_sclera_mask.png",
+      "zIndex": 57,
+      "group": "masks",
+      "role": "eye_L_sclera_mask",
+      "x": 439,
+      "y": 233,
+      "w": 68,
+      "h": 55,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "mouth_money",
+      "file": "layers/mouth_money.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_money",
+      "x": 398,
+      "y": 294,
+      "w": 68,
+      "h": 34,
+      "pivotX": 432,
+      "pivotY": 306
+    },
+    {
+      "id": "mouth_deadpan",
+      "file": "layers/mouth_deadpan.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_deadpan",
+      "x": 417,
+      "y": 306,
+      "w": 31,
+      "h": 9,
+      "pivotX": 432,
+      "pivotY": 306
+    },
+    {
+      "id": "mouth_sparkle_beg",
+      "file": "layers/mouth_sparkle_beg.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_sparkle_beg",
+      "x": 398,
+      "y": 294,
+      "w": 68,
+      "h": 29,
+      "pivotX": 432,
+      "pivotY": 306
+    },
+    {
+      "id": "mouth_puffer_nya",
+      "file": "layers/mouth_puffer_nya.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_puffer_nya",
+      "x": 398,
+      "y": 294,
+      "w": 68,
+      "h": 21,
+      "pivotX": 432,
+      "pivotY": 306
+    },
+    {
+      "id": "mouth_haqi",
+      "file": "layers/mouth_haqi.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_haqi",
+      "x": 396,
+      "y": 292,
+      "w": 72,
+      "h": 44,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_laowu",
+      "file": "layers/mouth_laowu.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_laowu",
+      "x": 396,
+      "y": 292,
+      "w": 72,
+      "h": 44,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
+      "id": "mouth_neige",
+      "file": "layers/mouth_neige.png",
+      "zIndex": 57,
+      "group": "mouth",
+      "role": "mouth_neige",
+      "x": 396,
+      "y": 292,
+      "w": 72,
+      "h": 44,
+      "pivotX": 432,
+      "pivotY": 308
+    },
+    {
       "id": "eye_R_open",
       "file": "layers/eye_R_open.png",
       "zIndex": 58,
       "group": "eyes",
       "role": "eye_right_open",
       "x": 346,
-      "y": 230,
-      "w": 83,
+      "y": 232,
+      "w": 82,
+      "h": 58,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_money",
+      "file": "layers/eye_R_money.png",
+      "zIndex": 58,
+      "group": "eyes",
+      "role": "eye_R_money",
+      "x": 346,
+      "y": 232,
+      "w": 84,
       "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_deadpan",
+      "file": "layers/eye_R_deadpan.png",
+      "zIndex": 58,
+      "group": "eyes",
+      "role": "eye_R_deadpan",
+      "x": 355,
+      "y": 232,
+      "w": 75,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_sparkle_beg",
+      "file": "layers/eye_R_sparkle_beg.png",
+      "zIndex": 58,
+      "group": "eyes",
+      "role": "eye_R_sparkle_beg",
+      "x": 355,
+      "y": 232,
+      "w": 75,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_puffer_nya",
+      "file": "layers/eye_R_puffer_nya.png",
+      "zIndex": 58,
+      "group": "eyes",
+      "role": "eye_R_puffer_nya",
+      "x": 355,
+      "y": 232,
+      "w": 75,
+      "h": 61,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_haqi",
+      "file": "layers/eye_R_haqi.png",
+      "zIndex": 58,
+      "group": "eyes",
+      "role": "eye_R_haqi",
+      "x": 355,
+      "y": 238,
+      "w": 75,
+      "h": 55,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_laowu",
+      "file": "layers/eye_R_laowu.png",
+      "zIndex": 58,
+      "group": "eyes",
+      "role": "eye_R_laowu",
+      "x": 356,
+      "y": 238,
+      "w": 74,
+      "h": 55,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_R_neige",
+      "file": "layers/eye_R_neige.png",
+      "zIndex": 58,
+      "group": "eyes",
+      "role": "eye_R_neige",
+      "x": 346,
+      "y": 238,
+      "w": 84,
+      "h": 55,
       "pivotX": 386,
       "pivotY": 260
     },
@@ -2367,10 +2839,101 @@
       "zIndex": 59,
       "group": "eyes",
       "role": "eye_left_open",
-      "x": 436,
-      "y": 230,
-      "w": 83,
+      "x": 437,
+      "y": 231,
+      "w": 80,
+      "h": 59,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_money",
+      "file": "layers/eye_L_money.png",
+      "zIndex": 59,
+      "group": "eyes",
+      "role": "eye_L_money",
+      "x": 434,
+      "y": 232,
+      "w": 84,
       "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_deadpan",
+      "file": "layers/eye_L_deadpan.png",
+      "zIndex": 59,
+      "group": "eyes",
+      "role": "eye_L_deadpan",
+      "x": 434,
+      "y": 232,
+      "w": 79,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_sparkle_beg",
+      "file": "layers/eye_L_sparkle_beg.png",
+      "zIndex": 59,
+      "group": "eyes",
+      "role": "eye_L_sparkle_beg",
+      "x": 434,
+      "y": 232,
+      "w": 79,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_puffer_nya",
+      "file": "layers/eye_L_puffer_nya.png",
+      "zIndex": 59,
+      "group": "eyes",
+      "role": "eye_L_puffer_nya",
+      "x": 434,
+      "y": 232,
+      "w": 77,
+      "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_haqi",
+      "file": "layers/eye_L_haqi.png",
+      "zIndex": 59,
+      "group": "eyes",
+      "role": "eye_L_haqi",
+      "x": 434,
+      "y": 238,
+      "w": 79,
+      "h": 55,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_laowu",
+      "file": "layers/eye_L_laowu.png",
+      "zIndex": 59,
+      "group": "eyes",
+      "role": "eye_L_laowu",
+      "x": 434,
+      "y": 238,
+      "w": 80,
+      "h": 55,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_neige",
+      "file": "layers/eye_L_neige.png",
+      "zIndex": 59,
+      "group": "eyes",
+      "role": "eye_L_neige",
+      "x": 434,
+      "y": 238,
+      "w": 79,
+      "h": 55,
       "pivotX": 478,
       "pivotY": 260
     },
@@ -2427,6 +2990,19 @@
       "pivotY": 260
     },
     {
+      "id": "eye_R_lash",
+      "file": "layers/eye_R_lash.png",
+      "zIndex": 62,
+      "group": "eyes",
+      "role": "eye_R_lash",
+      "x": 357,
+      "y": 235,
+      "w": 52,
+      "h": 49,
+      "pivotX": 386,
+      "pivotY": 260
+    },
+    {
       "id": "eye_R_wink",
       "file": "layers/eye_R_wink.png",
       "zIndex": 63,
@@ -2449,6 +3025,19 @@
       "y": 230,
       "w": 79,
       "h": 61,
+      "pivotX": 478,
+      "pivotY": 260
+    },
+    {
+      "id": "eye_L_lash",
+      "file": "layers/eye_L_lash.png",
+      "zIndex": 63,
+      "group": "eyes",
+      "role": "eye_L_lash",
+      "x": 441,
+      "y": 234,
+      "w": 63,
+      "h": 52,
       "pivotX": 478,
       "pivotY": 260
     },
@@ -2505,6 +3094,58 @@
       "pivotY": 260
     },
     {
+      "id": "eyebrow_R_angry",
+      "file": "layers/eyebrow_R_angry.png",
+      "zIndex": 65,
+      "group": "face",
+      "role": "eyebrow_R_angry",
+      "x": 358,
+      "y": 204,
+      "w": 68,
+      "h": 42,
+      "pivotX": 392,
+      "pivotY": 226
+    },
+    {
+      "id": "eyebrow_R_cry",
+      "file": "layers/eyebrow_R_cry.png",
+      "zIndex": 65,
+      "group": "face",
+      "role": "eyebrow_R_cry",
+      "x": 358,
+      "y": 204,
+      "w": 68,
+      "h": 42,
+      "pivotX": 392,
+      "pivotY": 226
+    },
+    {
+      "id": "eyebrow_R_smug",
+      "file": "layers/eyebrow_R_smug.png",
+      "zIndex": 65,
+      "group": "face",
+      "role": "eyebrow_R_smug",
+      "x": 358,
+      "y": 204,
+      "w": 68,
+      "h": 42,
+      "pivotX": 392,
+      "pivotY": 226
+    },
+    {
+      "id": "eyebrow_R_surprised",
+      "file": "layers/eyebrow_R_surprised.png",
+      "zIndex": 65,
+      "group": "face",
+      "role": "eyebrow_R_surprised",
+      "x": 358,
+      "y": 204,
+      "w": 68,
+      "h": 42,
+      "pivotX": 392,
+      "pivotY": 226
+    },
+    {
       "id": "eye_R_love",
       "file": "layers/eye_R_love.png",
       "zIndex": 66,
@@ -2529,6 +3170,58 @@
       "h": 61,
       "pivotX": 478,
       "pivotY": 260
+    },
+    {
+      "id": "eyebrow_L_angry",
+      "file": "layers/eyebrow_L_angry.png",
+      "zIndex": 66,
+      "group": "face",
+      "role": "eyebrow_L_angry",
+      "x": 440,
+      "y": 204,
+      "w": 63,
+      "h": 42,
+      "pivotX": 474,
+      "pivotY": 226
+    },
+    {
+      "id": "eyebrow_L_cry",
+      "file": "layers/eyebrow_L_cry.png",
+      "zIndex": 66,
+      "group": "face",
+      "role": "eyebrow_L_cry",
+      "x": 440,
+      "y": 204,
+      "w": 68,
+      "h": 42,
+      "pivotX": 474,
+      "pivotY": 226
+    },
+    {
+      "id": "eyebrow_L_smug",
+      "file": "layers/eyebrow_L_smug.png",
+      "zIndex": 66,
+      "group": "face",
+      "role": "eyebrow_L_smug",
+      "x": 440,
+      "y": 204,
+      "w": 63,
+      "h": 42,
+      "pivotX": 474,
+      "pivotY": 226
+    },
+    {
+      "id": "eyebrow_L_surprised",
+      "file": "layers/eyebrow_L_surprised.png",
+      "zIndex": 66,
+      "group": "face",
+      "role": "eyebrow_L_surprised",
+      "x": 440,
+      "y": 204,
+      "w": 63,
+      "h": 42,
+      "pivotX": 474,
+      "pivotY": 226
     },
     {
       "id": "eye_R_blep",
@@ -2640,10 +3333,10 @@
       "zIndex": 68,
       "group": "eyes_expr",
       "role": "eye_right_angry",
-      "x": 350,
-      "y": 230,
-      "w": 79,
-      "h": 61,
+      "x": 352,
+      "y": 240,
+      "w": 76,
+      "h": 50,
       "pivotX": 386,
       "pivotY": 260
     },
@@ -2653,10 +3346,10 @@
       "zIndex": 68,
       "group": "eyes_expr",
       "role": "eye_left_angry",
-      "x": 436,
-      "y": 230,
-      "w": 80,
-      "h": 61,
+      "x": 437,
+      "y": 240,
+      "w": 77,
+      "h": 50,
       "pivotX": 478,
       "pivotY": 260
     },
@@ -2713,6 +3406,19 @@
       "pivotY": 280
     },
     {
+      "id": "arm_R_cheek",
+      "file": "layers/arm_R_cheek.png",
+      "zIndex": 74,
+      "group": "arms_pose",
+      "role": "arm_right_cheek",
+      "x": 169,
+      "y": 297,
+      "w": 256,
+      "h": 666,
+      "pivotX": 334,
+      "pivotY": 408
+    },
+    {
       "id": "prop_glasses",
       "file": "layers/prop_glasses.png",
       "zIndex": 78,
@@ -2732,9 +3438,9 @@
       "group": "hair_front",
       "role": "front_bangs",
       "x": 300,
-      "y": 96,
+      "y": 98,
       "w": 279,
-      "h": 171,
+      "h": 167,
       "pivotX": 432,
       "pivotY": 175
     },
@@ -2783,12 +3489,44 @@
       "zIndex": 86,
       "group": "props",
       "role": "prop_star_orb",
-      "x": 617,
-      "y": 250,
-      "w": 193,
-      "h": 192,
+      "x": 614,
+      "y": 245,
+      "w": 197,
+      "h": 195,
       "pivotX": 712,
       "pivotY": 342
+    }
+  ],
+  "outfits": [
+    {
+      "id": "starlight",
+      "name": "星光原皮",
+      "icon": "✨"
+    },
+    {
+      "id": "maid",
+      "name": "星夜女仆",
+      "icon": "🎀"
+    },
+    {
+      "id": "hoodie",
+      "name": "慵懒卫衣",
+      "icon": "🧥"
+    },
+    {
+      "id": "claude",
+      "name": "Claude学院",
+      "icon": "🧡"
+    },
+    {
+      "id": "gpt",
+      "name": "GPT赛博",
+      "icon": "💚"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek水手",
+      "icon": "🐳"
     }
   ]
 }
