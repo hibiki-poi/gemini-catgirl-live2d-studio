@@ -70,22 +70,46 @@
 
 ---
 
-## 🚀 怎么跑起来 / Quick Start
+## 📖 使用教程 / User Guide
 
-### 1. 直接打开玩 / Run in Browser (Zero Setup)
-直接双击打开根目录里的 `index.html`（已内嵌全部 122 层 WebP 透明贴图，无需搭后端），或在仓库 `Settings -> Pages` 开启 GitHub Pages（`main` 分支 `/` 根目录）在线访问。
+### 1. 打开工作台与基础操作 / Launch & Stage Controls
+- **即开即玩**：直接双击打开 `index.html`（或访问已部署的 GitHub Pages），无需安装 Live2D Cubism 或后端环境。
+- **视角调整**：在舞台上**鼠标左键拖拽**平移位置、**滚轮缩放**画面；按键盘 **`0`** 一键居中复位，按 **`R`** 重置全部参数与动作，点击右上角 **`面板`** 可一键收起侧边栏获得纯净全屏舞台。
+- **鼠标跟随与开关**：顶栏可随时切换 **`👁 跟随`**（眼神与头部追随鼠标）、**`🌓 投影`**（刘海动态投影）、**`✨ 特效`**（情绪粒子）、**`💫 星环`**、**`🕶️ 眼镜`** 与 **`🕸 线框`**（快捷键 `W`）。
 
-Just open `index.html` directly in Chrome / Edge / Firefox / Safari (all 122 RGBA layers are bundled inside), or enable GitHub Pages (`main` branch, `/` root) to host it online.
+### 2. 切换表情、6 套换装与手势 / Expressions, Outfits & Poses
+- **19 套表情**：在右侧面板直接点选，或按键盘 **`1`–`8`** 快速切换常用表情；支持 12 套基础表情 + 4 套整活表情（钱眼 / 无语黑线 / 星星眼 / 鼓嘴猫）+ 3 套萌系哈基米表情（奶凶哈气 / 委屈老吴 / 嚼嚼内个）。
+- **6 套一键换装**：在换装栏一键切换 `星光原皮`、`星夜女仆`、`慵懒卫衣`、`Claude 学院`、`GPT 赛博`、`DeepSeek 水手`（换装同样保留呼吸起伏与裙摆延迟物理）。
+- **动作与节奏**：底部时间轴支持 **`空格`** 播放/暂停、拖拽进度条、调节倍速与循环；点击 **`🎬 PV连播`** 可挂机自动轮播全套 12 组动作，开启 **`🎵 节拍律动`** + **`Tap 测速`** 可跟着音乐 BPM 踩点摇摆。
 
-### 2. 本地改代码重新打包 / Local Dev & Rebuild
+### 3. 开启摄像头本地面捕与麦克风口型 / Local Webcam Face Tracking & Lip-Sync
+1. 点击顶栏 **`📷 面捕`**，在浏览器弹窗中允许访问摄像头（基于 MediaPipe `FaceLandmarker` 纯浏览器本地推理，**视频画面不会上传至任何服务器**）。
+2. 保持自然正脸面对镜头，点击画中画窗口里的 **`🎯 校准中心`** 完成零点标定。
+3. 此时转头（X/Y/Z）、单双眨眼、眼球视线（带 GPU 模板防漏瞳裁剪）、张嘴口型、挑眉和微笑抖耳都会实时驱动皮套；若只想用声音驱动口型，可直接点击面板里的 **`🎤 麦克风`** 或 **`🎙 说话测试`**。
+
+### 4. OBS 直播 / 口播视频录制 / OBS Capture & Export
+- **OBS 抠绿或透明采集**：在右侧切换舞台背景为 **绿幕** 或 **透明**，点右上角 **`面板`** 隐藏控制栏；在 OBS 中添加「窗口采集」或「浏览器源（指向本地 `index.html`）」，绿幕模式加一个「色度键」滤镜即可当作桌面/口播皮套使用。
+- **快照与参数导出**：点击 **`📸 导出当前姿态高清 PNG`** 可直接保存透明底高清截图（适合做封面/表情包底图），点击 **`💾 导出当前造型与动作 JSON`** 可保存当前参数配置。
+
+### 5. 常用快捷键一览 / Keyboard Shortcuts
+
+| 快捷键 / Key | 功能 / Action |
+| :---: | :--- |
+| **`1` – `8`** | 快速切换前 8 套表情 / Quick-switch expressions 1–8 |
+| **`Space`** | 播放 / 暂停动作时间轴 / Play or pause motion timeline |
+| **`0`** | 画面缩放与位置居中复位 / Reset zoom & pan |
+| **`R`** | 重置全部参数、姿态与物理 / Reset all parameters & pose |
+| **`W`** | 开关 WebGL 网格线框视图 / Toggle WebGL mesh wireframe |
+
+### 6. 本地魔改与重新打包 / Local Customization & Rebuild
 ```bash
-# 安装 Python 依赖 / Install dependencies
+# 1. 安装 Python 依赖 / Install dependencies
 pip install -r requirements.txt
 
-# 解压 122 层透明 PNG 素材到当前目录 / Unzip the 122 RGBA layers
+# 2. 解压 122 层透明底素材与 rig.json / Unzip the 122 RGBA layers
 unzip gemini_catgirl_live2d_layers_122.zip -d .
 
-# 修改 studio_template.html 或 rig.json 后重新打包单文件 index.html / Rebuild index.html
+# 3. 替换 layers/*.png 或修改 rig.json / studio_template.html 后，一键重新打包单文件 index.html
 python build_studio_html.py
 ```
 
