@@ -15,7 +15,7 @@
       760
     ],
     "layerCount": 122,
-    "version": "v8.0-gpu-sclera-clip-outfit-clean"
+    "version": "v9.0-zipzi-skeletal-physics-auto-expr"
   },
   "parameters": [
     {
@@ -3528,5 +3528,446 @@
       "name": "DeepSeek水手",
       "icon": "🐳"
     }
-  ]
+  ],
+  "skeleton": {
+    "engine": "zipzi-2d-skeletal-physics-v1",
+    "reference": "https://github.com/getzipzi/zipzi-2d",
+    "bones": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 432,
+        "y": 1140,
+        "tx": 432,
+        "ty": 745,
+        "kind": "fk"
+      },
+      {
+        "id": "hips",
+        "parent": "root",
+        "x": 432,
+        "y": 680,
+        "tx": 432,
+        "ty": 560,
+        "kind": "fk"
+      },
+      {
+        "id": "spine",
+        "parent": "hips",
+        "x": 432,
+        "y": 560,
+        "tx": 432,
+        "ty": 430,
+        "kind": "fk"
+      },
+      {
+        "id": "chest",
+        "parent": "spine",
+        "x": 432,
+        "y": 430,
+        "tx": 432,
+        "ty": 348,
+        "kind": "fk"
+      },
+      {
+        "id": "neck",
+        "parent": "chest",
+        "x": 432,
+        "y": 348,
+        "tx": 432,
+        "ty": 260,
+        "kind": "fk"
+      },
+      {
+        "id": "head",
+        "parent": "neck",
+        "x": 432,
+        "y": 260,
+        "tx": 432,
+        "ty": 125,
+        "kind": "fk"
+      },
+      {
+        "id": "shoulder_R",
+        "parent": "chest",
+        "x": 334,
+        "y": 408,
+        "tx": 210,
+        "ty": 660,
+        "kind": "fk"
+      },
+      {
+        "id": "shoulder_L",
+        "parent": "chest",
+        "x": 530,
+        "y": 408,
+        "tx": 655,
+        "ty": 660,
+        "kind": "fk"
+      },
+      {
+        "id": "thigh_R",
+        "parent": "hips",
+        "x": 380,
+        "y": 745,
+        "tx": 382,
+        "ty": 965,
+        "kind": "fk"
+      },
+      {
+        "id": "shin_R",
+        "parent": "thigh_R",
+        "x": 382,
+        "y": 965,
+        "tx": 374,
+        "ty": 1140,
+        "kind": "fk"
+      },
+      {
+        "id": "thigh_L",
+        "parent": "hips",
+        "x": 484,
+        "y": 745,
+        "tx": 482,
+        "ty": 965,
+        "kind": "fk"
+      },
+      {
+        "id": "shin_L",
+        "parent": "thigh_L",
+        "x": 482,
+        "y": 965,
+        "tx": 490,
+        "ty": 1140,
+        "kind": "fk"
+      }
+    ],
+    "physicsChains": [
+      {
+        "id": "rear_hair_right",
+        "attach": "head",
+        "paramAxis": "v",
+        "stiffness": 22.0,
+        "damping": 0.87,
+        "inertia": 0.015,
+        "gravity": 0.32,
+        "wind": 1.25,
+        "maxDeg": 24,
+        "joints": [
+          [
+            320,
+            260
+          ],
+          [
+            242,
+            460
+          ],
+          [
+            168,
+            680
+          ],
+          [
+            112,
+            920
+          ]
+        ]
+      },
+      {
+        "id": "rear_hair_left",
+        "attach": "head",
+        "paramAxis": "v",
+        "stiffness": 22.0,
+        "damping": 0.87,
+        "inertia": 0.015,
+        "gravity": 0.32,
+        "wind": 1.25,
+        "maxDeg": 24,
+        "joints": [
+          [
+            544,
+            260
+          ],
+          [
+            622,
+            460
+          ],
+          [
+            696,
+            680
+          ],
+          [
+            752,
+            920
+          ]
+        ]
+      },
+      {
+        "id": "rear_hair_center",
+        "attach": "head",
+        "paramAxis": "v",
+        "stiffness": 26.0,
+        "damping": 0.88,
+        "inertia": 0.011,
+        "gravity": 0.28,
+        "wind": 0.75,
+        "maxDeg": 16,
+        "joints": [
+          [
+            432,
+            220
+          ],
+          [
+            432,
+            520
+          ],
+          [
+            432,
+            840
+          ]
+        ]
+      },
+      {
+        "id": "side_hair_right",
+        "attach": "head",
+        "paramAxis": "v",
+        "stiffness": 30.0,
+        "damping": 0.85,
+        "inertia": 0.014,
+        "gravity": 0.3,
+        "wind": 0.9,
+        "maxDeg": 18,
+        "joints": [
+          [
+            355,
+            280
+          ],
+          [
+            348,
+            392
+          ],
+          [
+            342,
+            505
+          ]
+        ]
+      },
+      {
+        "id": "side_hair_left",
+        "attach": "head",
+        "paramAxis": "v",
+        "stiffness": 30.0,
+        "damping": 0.85,
+        "inertia": 0.014,
+        "gravity": 0.3,
+        "wind": 0.9,
+        "maxDeg": 18,
+        "joints": [
+          [
+            508,
+            280
+          ],
+          [
+            515,
+            392
+          ],
+          [
+            522,
+            505
+          ]
+        ]
+      },
+      {
+        "id": "front_bangs",
+        "attach": "head",
+        "paramAxis": "v",
+        "stiffness": 38.0,
+        "damping": 0.82,
+        "inertia": 0.01,
+        "gravity": 0.18,
+        "wind": 0.55,
+        "maxDeg": 11,
+        "joints": [
+          [
+            432,
+            175
+          ],
+          [
+            432,
+            250
+          ]
+        ]
+      },
+      {
+        "id": "ahoge",
+        "attach": "head",
+        "paramAxis": "1-v",
+        "stiffness": 42.0,
+        "damping": 0.76,
+        "inertia": 0.022,
+        "gravity": -0.15,
+        "wind": 1.15,
+        "maxDeg": 28,
+        "joints": [
+          [
+            425,
+            102
+          ],
+          [
+            436,
+            76
+          ],
+          [
+            452,
+            52
+          ]
+        ]
+      },
+      {
+        "id": "cat_ear_right",
+        "attach": "head",
+        "paramAxis": "1-v",
+        "stiffness": 46.0,
+        "damping": 0.78,
+        "inertia": 0.014,
+        "gravity": 0.0,
+        "wind": 0.35,
+        "maxDeg": 18,
+        "joints": [
+          [
+            348,
+            152
+          ],
+          [
+            316,
+            96
+          ]
+        ]
+      },
+      {
+        "id": "cat_ear_left",
+        "attach": "head",
+        "paramAxis": "1-v",
+        "stiffness": 46.0,
+        "damping": 0.78,
+        "inertia": 0.014,
+        "gravity": 0.0,
+        "wind": 0.35,
+        "maxDeg": 18,
+        "joints": [
+          [
+            516,
+            152
+          ],
+          [
+            548,
+            96
+          ]
+        ]
+      },
+      {
+        "id": "tail",
+        "attach": "hips",
+        "paramAxis": "u",
+        "stiffness": 18.0,
+        "damping": 0.88,
+        "inertia": 0.018,
+        "gravity": 0.16,
+        "wind": 0.95,
+        "maxDeg": 30,
+        "joints": [
+          [
+            726,
+            956
+          ],
+          [
+            764,
+            1012
+          ],
+          [
+            804,
+            1068
+          ],
+          [
+            844,
+            1124
+          ]
+        ]
+      },
+      {
+        "id": "ribbon_right",
+        "attach": "hips",
+        "paramAxis": "v",
+        "stiffness": 16.0,
+        "damping": 0.89,
+        "inertia": 0.02,
+        "gravity": 0.35,
+        "wind": 1.35,
+        "maxDeg": 24,
+        "joints": [
+          [
+            342,
+            620
+          ],
+          [
+            262,
+            810
+          ],
+          [
+            182,
+            1025
+          ]
+        ]
+      },
+      {
+        "id": "ribbon_left",
+        "attach": "hips",
+        "paramAxis": "v",
+        "stiffness": 16.0,
+        "damping": 0.89,
+        "inertia": 0.02,
+        "gravity": 0.35,
+        "wind": 1.35,
+        "maxDeg": 24,
+        "joints": [
+          [
+            522,
+            620
+          ],
+          [
+            602,
+            810
+          ],
+          [
+            682,
+            1025
+          ]
+        ]
+      },
+      {
+        "id": "skirt",
+        "attach": "hips",
+        "paramAxis": "v",
+        "stiffness": 22.0,
+        "damping": 0.86,
+        "inertia": 0.015,
+        "gravity": 0.3,
+        "wind": 0.85,
+        "maxDeg": 15,
+        "joints": [
+          [
+            432,
+            632
+          ],
+          [
+            432,
+            750
+          ],
+          [
+            432,
+            870
+          ]
+        ]
+      }
+    ]
+  }
 }

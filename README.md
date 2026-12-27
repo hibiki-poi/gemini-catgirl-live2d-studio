@@ -2,21 +2,27 @@
 
 **开源 122 层 WebGL2 Live2D 皮套与本地面捕工作台** · Open-Source 122-Layer WebGL2 Live2D Rig & Local Face-Tracking Studio
 
-[![Version](https://img.shields.io/badge/Release-v8.0-6366f1?style=flat-square)](./rig.json)
-[![WebGL2](https://img.shields.io/badge/Renderer-WebGL2%20Stencil%20Clip-7c3aed?style=flat-square)](./index.html)
+[![Version](https://img.shields.io/badge/Release-v9.0-6366f1?style=flat-square)](./rig.json)
+[![WebGL2](https://img.shields.io/badge/Engine-WebGL2%20%2B%2038--Bone%20LBS%20Physics-7c3aed?style=flat-square)](./index.html)
 [![Layers](https://img.shields.io/badge/RGBA%20Layers-122-ec4899?style=flat-square)](#拆件与结构--rig-breakdown)
 [![Expressions](https://img.shields.io/badge/Expressions-19-3b82f6?style=flat-square)](#表情换装与动作--expressions-outfits--motions)
 [![Outfits](https://img.shields.io/badge/Outfits-6-f43f5e?style=flat-square)](#表情换装与动作--expressions-outfits--motions)
 [![Motions](https://img.shields.io/badge/Motions-12-10b981?style=flat-square)](#表情换装与动作--expressions-outfits--motions)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY--NC--SA%204.0-f59e0b?style=flat-square)](./LICENSE)
 
-> **中文简介**：给 Gemini 社区猫娘手搓的一整套 **v8.0 122 层 Live2D 皮套工程 + 纯前端 WebGL2 交互演播室**。所有图层均独立拆为透明底 RGBA PNG，不依赖 Cubism 编辑器，打开 `index.html` 就能直接在浏览器里玩转 **19 套表情、6 套一键换装（含 Claude / GPT / DeepSeek 社区 AI 娘联动服饰）、12 组动作、WebGL2 模板眼白防漏瞳裁剪**，还自带纯本地 **MediaPipe 摄像头面捕** 与绿幕录屏 ฅ( ̳• ·̫ • ̳ฅ)
+> **中文简介**：给 Gemini 社区猫娘手搓的一整套 **v9.0 122 层 2D 骨骼物理皮套工程 + 纯前端 WebGL2 交互演播室**。所有图层均独立拆为透明底 RGBA PNG，不依赖 Cubism 编辑器，打开 `index.html` 就能直接在浏览器里玩转 **19 套表情、6 套一键换装（含 Claude / GPT / DeepSeek 社区 AI 娘联动服饰）、12 组动作、WebGL2 模板眼白防漏瞳裁剪**，还自带纯本地 **MediaPipe 摄像头面捕** 与绿幕录屏 ฅ( ̳• ·̫ • ̳ฅ)
 >
-> **English Intro**: A standalone **v8.0 122-layer Live2D rig & pure-browser WebGL2 studio** built for the Gemini community catgirl. No Cubism editor required—just open `index.html` in your browser for **19 expressions, 6 switchable outfits (including Claude / GPT / DeepSeek AI-chan crossovers), 12 keyframe motions, GPU stencil-buffer sclera clipping, synced eyelash blinking, smooth vowel lip-sync**, and zero-install **local MediaPipe webcam face tracking**!
+> **English Intro**: A standalone **v9.0 122-layer 2D skeletal-physics rig & pure-browser WebGL2 studio** built for the Gemini community catgirl. No Cubism editor required—just open `index.html` in your browser for **19 expressions, 6 switchable outfits (including Claude / GPT / DeepSeek AI-chan crossovers), 12 keyframe motions, GPU stencil-buffer sclera clipping, synced eyelash blinking, smooth vowel lip-sync**, and zero-install **local MediaPipe webcam face tracking**!
 
 ---
 
-## ✨ v8.0 核心更新 / What's New in v8.0
+## ✨ v9.0 核心更新 / What's New in v9.0
+
+- **Zipzi 2D 风格 2D 骨骼物理引擎 + 线性蒙皮（LBS）**：参考开源项目 [getzipzi/zipzi-2d](https://github.com/getzipzi/zipzi-2d)，新增 **38 根层级 2D 骨骼**（12 根核心 FK 骨骼 + 26 根多段物理链骨骼，覆盖后发、侧发、刘海、呆毛、猫耳、尾巴、蝴蝶结与裙摆共 13 条物理链），实时模拟父级惯性、重力矩与相位延迟风浪。
+- **实时骨骼树可视化与 Spine 4.2 JSON 导出**：按 `B` 键或点击顶栏「🦴 骨骼」可叠加显示青色 FK 骨骼与品红-琥珀色物理链；侧边栏支持一键导出兼容 Zipzi 2D / Spine 4.2 的 `spine_skeleton.json`（含 38 骨骼、122 插槽与 26 组物理约束）。
+- **摄像头「🎭 自动表情」面捕**：在本地 MediaPipe 52 项 ARKit Blendshape 基础上新增防抖自动表情切换（鼓嘴→`鼓嘴猫`、皱眉张嘴→`奶凶哈气`、睁大眼张嘴→`惊讶`、单眼眨→`Wink`、微笑→`开心`等），保留 `1`–`8` 快捷键随时手动覆盖。
+
+### 历史更新 · v8.0
 
 - **GPU 眼白模板裁剪 + 睫毛同步眨眼**：WebGL2 启用 `STENCIL_TEST` 实时裁剪粉金异色瞳，按母图精确重切 `eye_R/L_open`、`eye_R/L_lash` 与 `eye_R/L_sclera_mask`，大角度眼动与面捕都不再漏瞳或出现眼周白边。
 - **6 套一键换装 + 侧发去残衣 & 动态物理**：新增星夜女仆、慵懒卫衣、Claude 学院、GPT 赛博、DeepSeek 水手 5 套换装，清除侧发残留的 4,444 像素原皮暗色碎布，并为全套换装补齐呼吸起伏与裙摆物理。
@@ -134,6 +140,7 @@
 | **`Space`** | 播放 / 暂停动作时间轴 / Play or pause motion timeline |
 | **`0`** | 画面缩放与位置居中复位 / Reset zoom & pan |
 | **`R`** | 重置全部参数、姿态与物理 / Reset all parameters & pose |
+| **`B`** | 开关 Zipzi 2D 骨骼树与物理链叠加层 / Toggle 2D skeleton & physics chain overlay |
 | **`W`** | 开关 WebGL 网格线框视图 / Toggle WebGL mesh wireframe |
 
 ---
@@ -175,7 +182,7 @@ python build_studio_html.py
 ## 🙏 致谢与声明 / Credits & Attribution
 
 - **角色人设 / Character Design**：Gemini 社区猫娘人设由 **[@ZipZipPipe](https://github.com/lmy414/ai-chan-sheets)**（胖次狐）创作并公开，遵循 **CC BY-NC-SA 4.0** 非商业协议。
-- **架构参考 / Architecture Reference**：分层思路与 WebGL 绑骨参考了社区项目 [@御坂16561号 / Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) 与 [@苌萌萌 / InariNGT-Ofiicial/Live2D-AutoRig](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig)。
+- **架构参考 / Architecture Reference**：分层思路与 WebGL 绑骨参考了社区项目 [@御坂16561号 / Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) 、[@苌萌萌 / InariNGT-Ofiicial/Live2D-AutoRig](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig)，2D 骨骼树与物理约束架构参考了开源项目 [getzipzi/zipzi-2d](https://github.com/getzipzi/zipzi-2d)。
 - **独立制作说明 / Originality**：本仓库内全部 122 层 RGBA 拆件、19 套表情、6 套换装、`rig.json` 绑骨数据及 WebGL2 演播室前端代码均为独立生成与编写，不与社区现有工程素材重叠。
 
 ---
